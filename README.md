@@ -7,7 +7,7 @@
 This repository contains the team implementation only: the code, the model parameters, the tests and the interface.
 It uses synthetic data used for UBS challenge. It is an exploration tool. It is not financial advice and it is not a forecast.
 
-The full specification is in [`SPECS.md`](SPECS.md).
+The full specification is in [`SPECS.pdf`](SPECS.pdf).
 
 ## What it does
 
@@ -83,7 +83,7 @@ The tests need the `Data/` folder and the built interface (step 3). Result on 20
 
 ## Known limits
 
-See section 10 of [`SPECS.md`](SPECS.md). The main ones:
+See section 10 of [`SPECS.pdf`](SPECS.pdf). The main ones:
 
 - The income tax table is indicative. The team verified only one point against the official calculator.
 - Salaries abroad, living costs abroad and event probabilities are placeholders with wide ranges.
