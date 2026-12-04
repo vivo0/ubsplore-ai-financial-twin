@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UBSplore</title>
+<link rel="icon" type="image/svg+xml" href="/ubsplore-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1464;--bg:#efeaff;--card:#fff;--violet:#5b3df5;--coin:#ffc93c;--coral:#e5383f;--mint:#0a9d7c;--mut:#5e5a8a;--rule:#d5cdf5}
+*{box-sizing:border-box} body{margin:0;font:16px/1.45 "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+button,input{font:inherit;color:inherit} button{cursor:pointer} :focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+header{display:flex;gap:14px;align-items:center;padding:14px 26px;flex-wrap:wrap} .brand{font-weight:800;font-size:22px;letter-spacing:-.02em} .who{color:var(--mut)}
+header .sp{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.b{border:3px solid var(--ink);border-radius:14px;background:var(--card);padding:6px 14px;font-weight:600;text-decoration:none;color:var(--ink);font-size:15px} .b:hover{background:var(--coin)} .b:disabled{opacity:.5;cursor:wait}
+.go{border:3px solid var(--ink);border-radius:18px;background:var(--violet);color:#fff;padding:12px 22px;font-weight:800;font-size:17px} .go:hover{background:#4326d9} .go:disabled{opacity:.6;cursor:wait}
+main{max-width:1500px;margin:0 auto;padding:4px 26px 60px}
+.hud{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin-bottom:18px}
+.meter{height:34px;border-radius:17px;background:#fff;border:3px solid var(--ink);position:relative;overflow:hidden} .meter i{position:absolute;top:0;bottom:0;transition:left .5s cubic-bezier(.3,1.4,.5,1),width .5s cubic-bezier(.3,1.4,.5,1)} .meter .zero{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.mlab{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut);margin-top:4px} .mlab b{color:var(--ink);font-size:17px}
+.tok{display:flex;gap:8px} .tok span{width:54px;height:54px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-size:24px;background:#fff;filter:grayscale(1);opacity:.4;transition:.4s} .tok span.on{filter:none;opacity:1;background:var(--coin);transform:rotate(-6deg) scale(1.08)}
+.board{display:grid;grid-template-columns:minmax(360px,500px) minmax(0,1fr);gap:22px;align-items:start} @media(max-width:1080px){.board{grid-template-columns:minmax(0,1fr)}}
+.turn{background:var(--card);border:3px solid var(--ink);border-radius:26px;padding:24px 26px;box-shadow:0 8px 0 var(--ink);min-height:430px}
+.turn .on{font-size:14px;color:var(--mut);margin:0 0 6px;display:flex;align-items:center;gap:8px} .turn .on i{width:26px;height:8px;border-radius:4px;display:inline-block}
+.turn h1{font-size:42px;font-weight:800;line-height:1;margin:0 0 10px;letter-spacing:-.02em} .turn p{margin:0 0 14px;font-size:18px}
+.free{display:flex;gap:8px;margin-top:6px} .free input{flex:1;min-width:0;border:3px solid var(--ink);border-radius:18px;padding:12px 16px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 16px} .chips button{border:2px solid var(--ink);border-radius:99px;background:var(--bg);padding:4px 12px;font-size:14px} .chips button:hover{background:var(--coin)}
+.sec{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.delta{font-size:54px;font-weight:800;line-height:1;margin:4px 0 2px;letter-spacing:-.02em} .mutp{color:var(--mut)}
+.ev{display:flex;gap:10px;align-items:flex-start;border:3px solid var(--ink);border-radius:16px;padding:9px 13px;margin-top:9px;font-weight:600;font-size:15.5px} .ev.good{background:#d6f7ee} .ev.bad{background:#ffe0e1} .ev.move{background:var(--bg)} .ev>span{font-size:22px;line-height:1.2}
+.und{margin:6px 0 0;padding-left:18px;font-weight:400;font-size:14.5px} .und li{margin-bottom:3px} .src{font-size:12px;border-radius:6px;padding:0 6px;margin-left:4px;border:1.5px solid var(--rule);color:var(--mut);white-space:nowrap} .src.estimate{background:#fff1c7;border:1.5px dashed #a07700;color:#6b5000}
+.where{width:100%;border-collapse:collapse;margin:14px 0 0;font-size:15.5px} .where caption{text-align:left;font-weight:800;padding-bottom:4px} .where td{padding:5px 0;border-top:2px solid var(--rule)} .where td:nth-child(2){text-align:right;font-weight:600;white-space:nowrap} .where td:nth-child(3){text-align:right;color:var(--mut);font-size:13.5px;white-space:nowrap;padding-left:10px} .where tr.tot td{border-top:3px solid var(--ink);font-weight:800}
+.led{width:100%;border-collapse:collapse;font-weight:400;font-size:14.5px;margin-top:8px} .led td{padding:3px 0;border-top:1.5px solid rgba(27,20,100,.16);vertical-align:top} .led td:last-child{text-align:right;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums;padding-left:10px} .led tr.sum td{border-top:2px solid var(--ink);font-weight:600} .led tr.tot td{border-top:3px solid var(--ink);font-weight:800;font-size:16px}
+.led.sim td:last-child{text-align:left;white-space:normal;font-weight:400;padding-left:0} .led.sim td.when{width:1%;white-space:nowrap;color:var(--mut);font-size:13px;padding:5px 10px 0 0}
+.fix{margin:10px 0 0;padding:0;list-style:none;font-weight:400;font-size:14.5px} .fix li{padding-left:20px;position:relative} .fix li:before{content:"→";position:absolute;left:0;font-weight:800} .evh{font-size:14px;font-weight:800;margin-top:10px}
+.ev details{font-weight:400;font-size:14px;margin-top:8px} .ev summary{cursor:pointer;font-weight:600}
+.where th{font-weight:400;font-size:13px;color:var(--mut);text-align:right;padding:0 0 3px} .where small{color:var(--mut);font-size:13px}
+.rep{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:15.5px} .rep caption{text-align:left;font-weight:800;padding-bottom:4px} .rep th{width:1%;text-align:left;font-weight:600;color:var(--mut);padding:5px 14px 5px 0;vertical-align:top;white-space:nowrap} .rep td{padding:5px 0;font-weight:600} .rep tr+tr th,.rep tr+tr td{border-top:2px solid var(--rule)}
+.rep td div{display:flex;gap:8px} .rep td div>span{flex:none;width:22px;text-align:center} .rep tr.q td{font-weight:400;color:var(--mut)} .rep td div.bad{color:var(--coral);font-weight:800}
+.wd{margin-top:12px} .wd>summary{cursor:pointer;font-weight:800} .wd .where{margin-top:6px} .wd .where caption{display:none} .ev details p{margin:8px 0 0;font-size:14px}
+.meter em{position:absolute;top:5px;bottom:5px;border:3px solid var(--ink);border-radius:9px;background:rgba(255,255,255,.35);transition:left .5s,width .5s}
+.rng{margin-top:14px;border:3px solid var(--ink);border-radius:16px;padding:10px 13px;background:#faf8ff} .rng p{margin:0 0 4px;font-size:15.5px} .rng small{color:var(--mut);font-size:13.5px;display:block} .rng svg{display:block;width:100%;height:auto;margin-top:6px} .rng svg text{font-size:12px;font-weight:400;fill:var(--mut)}
+.wp{background:var(--card);border:3px solid var(--ink);border-radius:26px;padding:14px 22px 16px;margin-top:22px} .wp h2{font-size:17px;margin:2px 0;font-weight:800} .wp .hint{margin:0 0 10px;color:var(--mut);font-size:14px}
+.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 22px} @media(max-width:1300px){.wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wc .wl{font-size:14px;color:var(--mut)} .wc .wv{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2;white-space:nowrap} .wc .ws{font-size:13px;color:var(--mut);line-height:1.35} .wc svg{display:block;width:100%;height:auto;margin:4px 0 2px} .wc svg text{font-size:11px;font-weight:400;fill:var(--mut)}
+.msg{margin-top:12px;font-weight:600} .msg.err{color:var(--coral)}
+.dots:after{content:"";animation:dots 1.2s steps(4,end) infinite} @keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.map{background:var(--card);border:3px solid var(--ink);border-radius:26px;padding:14px 10px 8px;overflow-x:auto} .map h2{font-size:17px;margin:2px 12px 2px;font-weight:800} .map .hint{margin:0 12px 6px;color:var(--mut);font-size:14px}
+.map svg{display:block;min-width:820px;width:100%;height:auto;overflow:visible} svg text{font:600 13px "Bricolage Grotesque",sans-serif;fill:var(--ink)}
+.st{cursor:pointer} .st:hover .d,.st:focus .d{fill:var(--coin)} .term{cursor:pointer}
+.pawn{transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);padding:8px 12px 4px} .key i{display:inline-block;vertical-align:middle;margin-right:6px}
+.under{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:22px} @media(max-width:820px){.under{grid-template-columns:1fr}}
+.under h2{font-size:17px;font-weight:800;margin:0 0 8px}
+.run{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:3px solid var(--ink);border-radius:16px;background:#fff;padding:8px 12px;margin-bottom:8px;font-size:15px} .run:hover{background:var(--coin)} .run i{width:14px;height:14px;border-radius:50%;flex:none} .run b{margin-left:auto;white-space:nowrap} .run.cur{box-shadow:0 4px 0 var(--ink)}
+.badges{display:grid;grid-template-columns:repeat(6,1fr);gap:8px} .bd{aspect-ratio:1;border:3px dashed var(--rule);border-radius:50%;display:grid;place-items:center;font-size:22px;filter:grayscale(1);opacity:.45} .bd.got{border:3px solid var(--ink);background:var(--coin);filter:none;opacity:1;transform:rotate(-7deg)}
+.foot{color:var(--mut);font-size:13.5px;margin-top:22px;max-width:100ch}
+@media(prefers-reduced-motion:reduce){.pawn,.meter i,.tok span{transition:none}.dots:after{animation:none;content:"..."}}
+@media(max-width:640px), (max-height:540px) and (pointer:coarse){
+  header,main{padding-inline:14px}
+  header{gap:6px 12px}
+  header .sp{margin:4px 0 0;width:100%}
+  .b,.go,.chips button{min-height:44px}
+  .hud,.board,.under,.wgrid{grid-template-columns:minmax(0,1fr)}
+  .hud{gap:8px}
+  .tok{gap:6px}
+  .tok span{width:36px;height:36px;font-size:18px}
+  .board,.under{gap:16px}
+  .turn,.wp{padding:16px;border-radius:18px;min-width:0}
+  .turn{min-height:0}
+  .turn h1{font-size:34px}
+  .turn p{font-size:16px}
+  .turn .delta{font-size:clamp(32px,9vw,48px);overflow-wrap:anywhere}
+  .ev>div{min-width:0}
+  .where,.led{font-size:14px}
+  .wd,.ev details{overflow-x:auto}
+  .map{overflow:visible}
+  #svg{overflow-x:auto}
+  .map svg{min-width:1100px}
+  .st circle:first-child{r:25px}
+  .map:has(.route-list) .key{display:none}
+  .route-list{margin:8px 4px;color:var(--ink)}
+  .route-list details{border-top:1px solid var(--rule);margin:0}
+  .route-list summary{min-height:48px;padding:12px 6px;cursor:pointer;font-weight:700;overflow-wrap:anywhere}
+  .route-years{max-height:min(48svh,360px);overflow-y:auto;padding:2px 4px 4px}
+  .route-years button{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 8px;
+    width:100%;min-height:48px;padding:9px 6px 9px 26px;background:transparent;border:0;text-align:left;font-size:14px}
+  .route-years button:before{content:"";position:absolute;left:8px;top:0;bottom:0;width:3px;background:var(--route)}
+  .route-years button:after{content:"";position:absolute;left:4px;top:calc(50% - 5px);width:7px;height:7px;border:2px solid var(--route);border-radius:50%;background:white}
+  .route-years small{grid-column:1/-1;color:var(--mut)}
+  .route-years .term{font-weight:700}
+  .key{gap:6px 14px}
+  .run{flex-wrap:wrap}
+}
+.brand{display:inline-flex;align-items:center;gap:.3em;font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em}
+</style>
+</head>
+<body>
+<header><span class="brand"><svg viewBox="-1 -1 317 66" width="6.24em" height="1.3em" role="img" aria-label="UBSplore"><use href="/ubsplore-mark.svg#wordmark" /></svg></span><span class="who" id="who"></span>
+  <span class="sp"><button class="b" id="demo">Add three example runs</button><button class="b" id="reset">New game</button><a class="b" href="/classic">Numbers &amp; trust</a></span></header>
+<main>
+  <div class="hud"><div><div class="meter" id="meter"></div><div class="mlab"><span>−40k</span><b id="bal"></b><span>+150k</span></div></div><div class="tok" id="tok"></div></div>
+  <div class="board">
+    <div class="turn" id="turn" aria-live="polite"></div>
+    <div><div class="map" id="map"><h2>Your runs so far</h2><p class="hint">Tap any station to go back there and play a different move.</p><div id="svg"></div>
+      <div class="key"><span><i style="width:30px;height:8px;border-radius:4px;background:#0072ce"></i>out of debt</span><span><i style="width:30px;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,#0072ce 0 6px,#fff 6px 10px)"></i>in debt</span><span><i style="font-style:normal;font-weight:800;color:var(--ink)">✕</i>the bank stops lending</span><span><i style="width:10px;height:10px;border:2.5px solid var(--ink);transform:rotate(45deg)"></i>goal reached</span><span><i style="width:30px;border-top:3px dotted var(--mut)"></i>not played yet</span></div></div>
+      <div class="wp" id="world" hidden><h2>The world in <span id="wyear"></span>, month by month</h2><p class="hint">Line: the economy your game runs in. Band: where 9 in 10 of <span id="wn"></span> simulated economies fall.</p><div class="wgrid" id="wgrid"></div></div>
+      <div class="under"><div><h2>Finished runs</h2><div id="runs"></div></div><div><h2>Badges</h2><div class="badges" id="badges"></div><p class="mutp" style="font-size:14px;margin:8px 0 0" id="badgen"></p></div></div></div>
+  </div>
+  <p class="foot">Synthetic data used for UBS challenge. A game to explore choices under stated assumptions: not advice and not a prediction. The language model only turns your sentence into moves; every number comes from the simulator. Based on the original AI Financial Twin concept and innovation framework conceived and developed by Stefania Stan.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id), PID=new URLSearchParams(location.search).get('profile')||'P00001';
+const COL=['#0072ce','#e8590c','#00966c','#b8860b','#7b3fe4','#d6336c','#008aa1','#8a5a00'], OFF=[-1,1,-2,2,-3,3,-4,4,-5,5];
+const chf=v=>(v<0?'−':'')+'CHF '+Math.abs(Math.round(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'’');
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let CAP=40000,START='2027-01',TODAY=0,AGE=22,NAME='Alexia',NET=0,LINES=[],CUR={line:0,y:0,phase:'choose'},EX=[],BUSY=false;
+const Y0=()=>+START.slice(0,4), mon=m=>MON[m%12]+' '+(Y0()+Math.floor(m/12));
+const mi=s=>s?(+s.slice(0,4)-Y0())*12+(+s.slice(5,7))-1:null;
+async function api(path,body){const r=await fetch(path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:undefined);
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(typeof d.detail==='string'?d.detail:'The server could not answer ('+r.status+')');return d}
+const save=()=>{try{localStorage.setItem('forkcast-game:'+PID,JSON.stringify({LINES,CUR}))}catch(e){}};
+const EXQ={work_now:['Work full-time','I quit my studies and take a full-time job'],master:["Full-time master's","I do a full-time master's, then work"],master_parttime:["Part-time master's + 50% job","I study part-time for a master's and work 50%"]};
+const SUG=['I quit my studies and take a full-time job',"I do a full-time master's, then work",'I get a flatmate and my rent halves','I move to Berlin and work there','I buy a used car for 12000','I cut restaurants and leisure by 30% while I am in debt','My salary goes up 10%','I invest 300 a month'];
+const kf=v=>(v<0?'−':'')+(Math.abs(v)>=1000?Math.round(Math.abs(v)/1000)+'k':Math.round(Math.abs(v)));
+const NF=200;   // how many simulated futures each line is tried in
+// every line is also played in NF possible futures (economy + personal luck): we keep the band, not just one path
+async function fan(l){if(l.fanBusy)return;l.fanBusy=true;
+  try{const d=await api('/futures',{profile_id:PID,n:NF,plans:[{id:'f',name:'f',actions:l.actions||[]}]}),v=d.plans.f;
+    l.fan=v.fan;l.risk=v.prob_unsustainable;l.pgoal=v.prob_goal;l.wsrc=d.world_source}catch(e){l.fan=null;l.fanErr=true}
+  l.fanBusy=false;if(LINES.includes(l)){drawMap();hud();runs();fillRange();save()}}
+async function fanAll(){for(const l of LINES.slice())if(!l.fan&&!l.fanErr)await fan(l)}
+function fanChart(l,mark){const F=l.fan,c=l.r.series.net_worth,W=440,H=120,L=6,R=58,T=8,B=20,lo=Math.min(0,...F.p5),hi=Math.max(...F.p95,...c),x=m=>L+m/119*(W-L-R),y=v=>T+(hi-v)/(hi-lo||1)*(H-T-B);
+  const band=(a,b)=>'M'+a.map((v,m)=>x(m).toFixed(1)+' '+y(v).toFixed(1)).join(' L')+' L'+b.map((v,m)=>x(m).toFixed(1)+' '+y(v).toFixed(1)).reverse().join(' L')+'Z';
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Net worth across ${NF} simulated futures: half of them end between ${chf(F.p25[119])} and ${chf(F.p75[119])}, nine in ten between ${chf(F.p5[119])} and ${chf(F.p95[119])}, at the end of ${Y0()+9}">
+    <path d="${band(F.p95,F.p5)}" fill="${l.color}" opacity=".18"/><path d="${band(F.p75,F.p25)}" fill="${l.color}" opacity=".3"/>
+    <line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 4"/>
+    <path d="M${c.map((v,m)=>x(m).toFixed(1)+' '+y(v).toFixed(1)).join(' L')}" fill="none" stroke="var(--ink)" stroke-width="2"/>
+    ${mark!=null?`<line x1="${x(mark)}" x2="${x(mark)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-width="2"/><circle cx="${x(mark)}" cy="${y(c[mark])}" r="4.5" fill="var(--coin)" stroke="var(--ink)" stroke-width="2"/>`:''}
+    <text x="${W-R+5}" y="${Math.max(T+9,y(F.p75[119])+4)}">${kf(F.p75[119])}</text><text x="${W-R+5}" y="${Math.min(H-B,Math.max(y(F.p25[119])+4,y(F.p75[119])+16))}">${kf(F.p25[119])}</text>
+    <text x="${L}" y="${H-5}">${Y0()}</text><text x="${x(60)}" y="${H-5}" text-anchor="middle">${Y0()+5}</text><text x="${W-R}" y="${H-5}" text-anchor="end">${Y0()+9}</text></svg>`}
+function fillRange(){const el=$('rng');if(!el)return;const l=LINES[CUR.line],m=CUR.phase==='end'?119:CUR.y*12+11;
+  if(!l.fan){el.innerHTML=l.fanErr?'':`<div class="rng"><p class="mutp"><span class="dots">Trying this life in ${NF} possible futures</span></p></div>`;return}
+  const F=l.fan,when=CUR.phase==='end'?`At the end of ${Y0()+9}`:`By December ${Y0()+CUR.y}`;
+  let h=`<div class="rng"><p><b>${when}: most likely between ${chf(F.p25[m])} and ${chf(F.p75[m])}</b></p><small>Half of ${NF} simulated futures land there (darker band). Nine out of ten land between ${chf(F.p5[m])} and ${chf(F.p95[m])} (lighter band). Jobs, prices, markets and surprise bills all vary; numbers you gave yourself do not. The line is the plan if everything goes as expected.${l.wsrc&&l.wsrc!=='var_lab_b0'?' <b>Warning: the estimated economies file is missing on this machine, so these futures come from a simpler built-in stress set.</b>':''}</small>${fanChart(l,m)}`;
+  if(CUR.phase==='end'){if(l.risk>0.005)h+=`<p style="margin-top:8px">🏦 The bank says no in <b>${Math.round(l.risk*100)}%</b> of futures.</p>`;
+    Object.entries(l.pgoal||{}).forEach(([g,p])=>{h+=`<p style="margin-top:4px">${esc(g)}: reached on time in <b>${Math.round(p*100)}%</b> of futures.</p>`})}
+  el.innerHTML=h+'</div>'}
+const nwAt=(l,m)=>m<0?TODAY:l.r.series.net_worth[Math.min(m,119)];
+
+/* ---------- the board ---------- */
+const X=m=>96+m*6.9, STEP=64;
+function geo(){const u=LINES.map(l=>l.lane),lo=Math.min(0,...u),hi=Math.max(0,...u);return {baseY:34+(-lo)*STEP,H:34+(hi-lo)*STEP+56}}
+const laneY=(l,g)=>g.baseY+l.lane*STEP;
+function pos(l,m,g){const y=laneY(l,g);if(l.parent==null)return [X(m),y];const o=pos(LINES[l.parent],l.at,g),tx=o[0]+Math.abs(y-o[1])*.7;
+  if(X(m)>=tx)return [X(m),y];const f=(X(m)-o[0])/Math.max(1,tx-o[0]);return [X(m),o[1]+(y-o[1])*f]}
+const compactMap=matchMedia('(max-width:640px), (max-height:540px) and (pointer:coarse)');
+compactMap.addEventListener('change',()=>{if(LINES.length)drawMap()});
+function stationList(){
+  return '<div class="route-list">'+LINES.map((line,i)=>{
+    const start=Math.ceil((line.at+(line.parent==null?0:1))/12)*12;
+    const result=line.r,stations=[];
+    for(let m=start;m<=Math.min(108,line.rev);m+=12){
+      const amount=nwAt(line,m-1);
+      const end=Math.min(m+12,line.rev);
+      const events=[];
+      for(let t=m;t<end;t++){
+        if(t===mi(result.unsustainable_from)) events.push(mon(t)+' · Bank stops lending');
+        if(result.series.critical[t] && (t===m||!result.series.critical[t-1])) events.push(mon(t)+' · In debt');
+        if(t>0 && !result.series.critical[t] && result.series.critical[t-1]) events.push(mon(t)+' · Out of debt');
+        for(const goal of result.goal_status) if(goal.first_reached_month && mi(goal.first_reached_month)===t) events.push(mon(t)+' · '+goal.name);
+      }
+      const status=events.join(' / ');
+      stations.push(`<button type="button" class="st" data-l="${i}" data-m="${m}"><strong>${mon(m)}</strong><span>${chf(amount)}</span>${status?`<small>${esc(status)}</small>`:''}</button>`);
+    }
+    if(line.rev>=120) stations.push(`<button type="button" class="term" data-sel="${i}"><strong>${mon(119)}</strong><span>${result.sustainable?chf(result.kpis.closing_net_worth):'Cannot be financed'}</span></button>`);
+    else stations.push('<small>Not played to the end yet</small>');
+    return `<details ${i===CUR.line?'open':''} style="--route:${esc(line.color)}"><summary>${esc(line.name)}</summary><div class="route-years">${stations.join('')}</div></details>`;
+  }).join('')+'</div>';
+}
+function drawMap(){const g=geo(),W=1180;let grid='',s='',defs='';
+  for(let m=0;m<=108;m+=12)grid+=`<line x1="${X(m)}" x2="${X(m)}" y1="10" y2="${g.H-30}" stroke="var(--rule)" stroke-dasharray="2 6"/><text x="${X(m)}" y="${g.H-10}" text-anchor="middle" style="fill:var(--mut);font-weight:400">${Y0()+m/12}</text>`;
+  LINES.forEach((l,i)=>{const y=laneY(l,g),c=l.color,r=l.r,rev=Math.min(l.rev,120),done=rev>=120,cur=i===CUR.line;
+    const fm=r.sustainable?null:mi(r.unsustainable_from),o=l.parent==null?[X(0),y]:pos(LINES[l.parent],l.at,g),x0=l.parent==null?X(0):o[0]+Math.abs(y-o[1])*.7,cut=fm!==null?Math.max(fm,l.at):119;
+    const xr=X(Math.min(rev,119))+(done?10:0);defs+=`<clipPath id="cp${i}"><rect x="0" y="-20" width="${xr}" height="${g.H+40}"/></clipPath>`;
+    let p=`<path d="M${o[0]} ${o[1]} L${x0} ${y} H${Math.max(x0,X(cut))}" stroke="${c}" stroke-width="${cur?11:8}" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="${fm!==null&&fm<=l.at?.3:1}"/>`;
+    if(cut<119)p+=`<line x1="${Math.max(x0,X(cut))}" x2="${X(119)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="8" stroke-linecap="round" opacity=".28"/>`;
+    const cr=r.series.critical;let a=-1;for(let m=l.at;m<=120;m++){const on=m<120&&cr[m]&&m<=cut;if(on&&a<0)a=m;if(!on&&a>=0){const xa=Math.max(x0,X(a)),xb=X(m-1);if(xb>xa+4)p+=`<line x1="${xa}" x2="${xb}" y1="${y}" y2="${y}" stroke="#fff" stroke-width="3" stroke-dasharray="4 7"/>`;a=-1}}
+    if(fm!==null&&fm>l.at)p+=`<text x="${X(fm)}" y="${y+6}" text-anchor="middle" style="font-weight:800;font-size:18px">✕</text>`;
+    if(fm===null||fm>l.at)r.goal_status.forEach(G=>{const m=mi(G.first_reached_month);if(m!==null&&m>=l.at&&m<=cut&&X(m)>=x0)p+=`<rect x="${X(m)-6}" y="${y-6}" width="12" height="12" transform="rotate(45 ${X(m)} ${y})" fill="#fff" stroke="var(--ink)" stroke-width="2.5"><title>${esc(G.name)} reached, ${mon(m)}</title></rect>`});
+    s+=`<g clip-path="url(#cp${i})">${p}</g>`;
+    if(!done){const [ux,uy]=pos(l,rev,g);s+=`<line x1="${Math.max(ux,x0)}" x2="${X(119)}" y1="${y}" y2="${y}" stroke="var(--mut)" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" opacity=".6"/><text x="${X(119)+12}" y="${y-3}" style="font-weight:800">${esc(l.name.length>30?l.name.slice(0,29)+'…':l.name)}</text><text x="${X(119)+12}" y="${y+14}" style="fill:var(--mut);font-weight:400">not played to the end yet</text>`}
+    else s+=`<g class="term" data-sel="${i}"><rect x="${X(119)-4}" y="${y-13}" width="8" height="26" rx="3" fill="${c}" opacity="${cut<119?.35:1}"/><text x="${X(119)+12}" y="${y-3}" style="font-weight:800">${esc(l.name.length>30?l.name.slice(0,29)+'…':l.name)}</text><text x="${X(119)+12}" y="${y+14}" style="font-weight:400">${r.sustainable?(l.fan?`CHF ${kf(l.fan.p25[119])} to ${kf(l.fan.p75[119])}`:chf(r.kpis.closing_net_worth)):'the bank said no'}</text></g>`;
+    for(let m=Math.ceil((l.at+(l.parent==null?0:1))/12)*12;m<=108&&m<=rev;m+=12){const [sx,sy]=pos(l,m,g);
+      s+=`<g class="st" data-l="${i}" data-m="${m}" tabindex="0" role="button" aria-label="Go back to ${mon(m)} on ${esc(l.name)}"><circle cx="${sx}" cy="${sy}" r="15" fill="transparent"/><circle class="d" cx="${sx}" cy="${sy}" r="7.5" fill="#fff" stroke="var(--ink)" stroke-width="3"/></g>`}});
+  const L=LINES[CUR.line],pm=CUR.phase==='choose'?CUR.y*12:Math.min(CUR.y*12+11,119),[px,py]=pos(L,Math.max(pm,L.at),g);
+  s+=`<g class="pawn" style="transform:translate(${px}px,${py}px)"><circle r="15" fill="var(--coin)" stroke="var(--ink)" stroke-width="3"/><text y="6" text-anchor="middle" style="font-size:16px">🙂</text></g>`;
+  s+=`<text x="${X(0)-14}" y="${g.baseY+5}" text-anchor="end" style="font-weight:800">Today</text>`;
+  $('svg').innerHTML=compactMap.matches?stationList():`<svg viewBox="0 0 ${W} ${g.H}" role="img" aria-label="All runs drawn as lines"><defs>${defs}</defs>${grid}${s}</svg>`;
+  $('svg').querySelectorAll('.st').forEach(n=>{const go=()=>{if(BUSY)return;CUR={line:+n.dataset.l,y:+n.dataset.m/12,phase:'choose'};render();$('turn').scrollIntoView({block:'nearest',behavior:'smooth'})};n.onclick=go;n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+  $('svg').querySelectorAll('.term').forEach(n=>n.onclick=()=>{if(BUSY)return;CUR={line:+n.dataset.sel,y:9,phase:'end'};render()})}
+
+/* ---------- hud, runs, badges ---------- */
+function hud(){const l=LINES[CUR.line],r=l.r,upto=CUR.phase==='choose'?CUR.y*12-1:CUR.phase==='end'?119:CUR.y*12+11,bal=nwAt(l,upto),lo=-40000,hi=150000;
+  const z=(0-lo)/(hi-lo)*100,p=(Math.max(lo,Math.min(hi,bal))-lo)/(hi-lo)*100;
+  const F=l.fan&&upto>=0?l.fan:null,pc=v=>(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*100,b0=F?pc(F.p25[upto]):0,b1=F?pc(F.p75[upto]):0;
+  $('meter').innerHTML=`<i style="left:${Math.min(z,p)}%;width:${Math.abs(p-z)}%;background:${bal<0?'var(--coral)':'var(--mint)'}"></i>${F&&b1-b0>.4?`<em style="left:${b0}%;width:${b1-b0}%" title="Where half of the simulated futures land"></em>`:''}<span class="zero" style="left:${z}%"></span>`;
+  $('bal').textContent='Net worth '+chf(bal)+(F?` (most likely ${kf(F.p25[upto])} to ${kf(F.p75[upto])})`:'');
+  const ok=m=>m!==null&&m!==undefined&&m<=upto,fm=r.sustainable?null:mi(r.unsustainable_from),alive=fm===null||fm>upto,df=r.kpis.debt_free_month_index;
+  const T=[['🔓','Out of debt',alive&&(df!=null&&ok(df)||(df===0&&upto>=0))],...r.goal_status.map((G,i)=>[i?'🚀':'🛟',G.name,alive&&ok(mi(G.first_reached_month))])];
+  $('tok').innerHTML=T.map(x=>`<span class="${x[2]?'on':''}" title="${esc(x[1])}" role="img" aria-label="${esc(x[1])}${x[2]?': reached':': not yet'}">${x[0]}</span>`).join('')}
+function runs(){const fin=LINES.map((l,i)=>({l,i})).filter(o=>o.l.rev>=120).sort((a,b)=>(b.l.r.sustainable?b.l.r.kpis.closing_net_worth:-1e12)-(a.l.r.sustainable?a.l.r.kpis.closing_net_worth:-1e12));
+  $('runs').innerHTML=fin.length?fin.map((o,k)=>`<button class="run ${o.i===CUR.line?'cur':''}" data-i="${o.i}"><i style="background:${o.l.color}"></i>${k===0&&o.l.r.sustainable?'👑 ':''}${esc(o.l.name)}<b style="text-align:right">${o.l.r.sustainable?chf(o.l.r.kpis.closing_net_worth):'Bank said no'}${o.l.fan&&o.l.r.sustainable?`<br><span style="font-weight:400;font-size:13px;color:var(--mut)">${kf(o.l.fan.p25[119])} to ${kf(o.l.fan.p75[119])}${o.l.risk>=.05?', bank no in '+Math.round(o.l.risk*100)+'%':''}</span>`:''}</b></button>`).join(''):'<p class="mutp" style="margin:0">None yet. Play a run to the end of 2036.</p>';
+  $('runs').querySelectorAll('button').forEach(n=>n.onclick=()=>{if(BUSY)return;CUR={line:+n.dataset.i,y:9,phase:'end'};render()});
+  const mine=LINES.filter(x=>!x.demo),myFin=mine.filter(x=>x.rev>=120);   // example runs do not earn badges
+  const B=[['🎬','Finish your first run',myFin.length>=1],['🔀','Go back and play a different move',mine.some(x=>x.parent!=null&&x.at>0)],['🌿','Branch from a branch',mine.some(x=>x.parent>0)],['🔓','Finish a run out of debt',myFin.some(x=>x.parent!=null&&x.r.sustainable&&x.r.kpis.debt_free_month_index!=null)],['🏦','Meet the bank limit',mine.some(x=>x.rev>(mi(x.r.unsustainable_from)??999))],['🗺️','Five lines on the board',LINES.length>=5]];
+  $('badges').innerHTML=B.map(x=>`<div class="bd ${x[2]?'got':''}" title="${x[1]}" role="img" aria-label="${x[1]}${x[2]?': earned':''}">${x[0]}</div>`).join('');const nx=B.find(x=>!x[2]);
+  $('badgen').textContent=`${B.filter(x=>x[2]).length} of ${B.length}.`+(nx?` Next: ${nx[1].toLowerCase()}.`:' All earned.')}
+
+/* ---------- the turn card ---------- */
+// where the money is at the end of year y, and how each part moved during the year
+function whereTable(l,y){const s=l.r.series,o=l.r.opening||{},e=y*12+11,b=y*12-1,v=(k,m)=>m<0?(o[k]||0):(s[k]?s[k][m]:0);
+  const sg=d=>Math.abs(d)<1?'no change':(d>0?'+':'−')+chf(Math.abs(d)).slice(4);
+  const rows=[];const c1=v('cash',e),c0=v('cash',b);
+  rows.push([c1<-1?'Missing money <small>nobody will lend it</small>':'Bank account',c1,c1-c0]);
+  if(Math.abs(v('savings',e))>1||Math.abs(v('savings',b))>1)rows.push(['Investments and pension',v('savings',e),v('savings',e)-v('savings',b)]);
+  if(v('assets',e)>1||v('assets',b)>1)rows.push(['Things you own <small>today’s value</small>',v('assets',e),v('assets',e)-v('assets',b)]);
+  if(v('loans',e)>1||v('loans',b)>1)rows.push(['Loans',-v('loans',e),-(v('loans',e)-v('loans',b))]);
+  const od=m=>m<0?(o.debt||0):(s.overdraft?s.overdraft[m]:s.debt[m]);if(od(e)>1||od(b)>1)rows.push([`Overdraft <small>limit ${chf(CAP).slice(4)}</small>`,-od(e),-(od(e)-od(b))]);
+  return `<table class="where"><caption>Where your money is, end of ${Y0()+y}</caption><tr><th></th><th>now</th><th>this year</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${chf(r[1])}</td><td>${sg(r[2])}</td></tr>`).join('')}<tr class="tot"><td>Net worth</td><td>${chf(nwAt(l,e))}</td><td>${sg(nwAt(l,e)-nwAt(l,b))}</td></tr></table>`}
+// the move that started this line, with what the twin simulates for it; shown on every visit to the line
+function moveCard(l,y){if(l.parent==null)return '';const D=l.described||[],ne=D.filter(d=>d.source==='estimate').length;let h=(l.at===y*12?'':`<span style="font-weight:400">Your move, ${mon(l.at)}:</span> `)+esc(l.q),inn='';
+    if(D.length)inn+=`<table class="led sim">${D.map(d=>{const k=d.text.indexOf(': '),w=k>0&&k<22;return `<tr><td class="when">${w?esc(d.text.slice(0,k)):''}</td><td>${esc(w?d.text.slice(k+2):d.text)}<span class="src ${d.source}"${d.source==='estimate'?' title="Not in your sentence: the twin guessed this amount"':''}>${esc(d.source_label)}</span></td></tr>`}).join('')}</table>`;
+    if(D.length&&!LINES.some(x=>x.parent===LINES.indexOf(l)))inn+=`<div style="margin-top:8px"><button class="b" id="edit" style="font-size:14px;padding:4px 12px">Change the numbers</button></div><div id="editbox"></div>`;
+    if(l.read)inn+=`<p><b>How the twin read it.</b> ${esc(l.read)}</p>`;if(l.notes&&l.notes.length)inn+=`<p><b>Left out.</b> ${l.notes.map(esc).join('<br>')}</p>`;
+    if(inn)h+=`<details><summary>${D.length?`${D.length} change${D.length>1?'s':''} simulated${ne?`, ${ne} guessed by the twin`:''}`:'Details'}</summary>${inn}</details>`;return `<div class="ev move"><span>✍️</span><div>${h}</div></div>`}
+function yearEvents(l,y){const r=l.r,a=y*12,b=y*12+11,inY=m=>m!==null&&m!==undefined&&m>=a&&m<=b,ev=[],fm=r.sustainable?null:mi(r.unsustainable_from);
+  if(inY(fm)){const s=r.series,sh=s.shortfall?s.shortfall[fm]:0,inc=s.income_net[fm],out=s.expenses[fm],ln=s.loans?s.loans[fm]:0,gap=out-inc;
+    const st=a=>(a.offset||0)+(a.start||0),up=v=>chf(Math.ceil(v/1000)*1000),led=rows=>`<table class="led">${rows.map(r=>`<tr class="${r[2]||''}"><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
+    const buys=(l.actions||[]).filter(a=>a.kind==='asset'&&st(a)===fm&&a.amount),price=buys.reduce((t,a)=>t+a.amount,0),lent=(l.actions||[]).filter(a=>a.kind==='loan'&&st(a)===fm&&a.amount).reduce((t,a)=>t+a.amount,0);
+    const cashB=fm>0?s.cash[fm-1]:(r.opening||{}).cash||0,odB=fm>0?(s.overdraft?s.overdraft[fm-1]:0):(r.opening||{}).debt||0,room=Math.max(0,CAP-odB);
+    let rec=null;if(s.shortfall)for(let m=fm+1;m<120;m++)if(s.shortfall[m]<1){rec=m;break}
+    let h=`${mon(fm)}: the bank says no`;const retry=`<li>${fm<=l.at?'Change the numbers above, or go back to this station':'Tap a station before '+mon(fm)+' to try again'}</li>`;
+    if(price>0){const have=Math.max(0,cashB);h+=led([['You must pay on the day',chf(price-lent)],['You can pay',chf(have+room)],['Short',chf(sh),'tot']])
+       +`<ul class="fix"><li>Needs a price ${up(sh)} lower or a loan ${up(sh)} bigger</li>${rec!==null&&rec-fm<=24?`<li>Or buy in ${mon(rec)} instead</li>`:''}${retry}</ul>`}
+    else h+=led([['In each month',chf(inc)],['Out each month',chf(out)],['Overdraft',`full at ${chf(CAP)}`,'tot']])+`<ul class="fix">${retry}</ul>`;
+    ev.push(['bad','🏦',h])}
+  return ev}
+// one line per month: what stood out, read straight from the simulator's monthly figures
+function monthReport(l,y,cap){const r=l.r,s=r.series,o=r.opening||{},fm=r.sustainable?null:mi(r.unsustainable_from),od=m=>m<0?(o.debt||0):(s.overdraft?s.overdraft[m]:s.debt[m]),inc=s.income_net,ex=s.expenses,rows=[];
+  for(let m=y*12;m<y*12+12;m++){const it=[];let cls='';
+    if(fm!==null&&m>fm){rows.push([MON[m%12]+(m%12<11?' to Dec':''),'q',[['','On paper only: the plan is not paid for']]]);break}
+    if(l.parent!=null&&m===l.at)it.push(['✍️','Your move starts']);
+    if(m===fm){it.push(['🏦',`Bank says no, ${chf(s.shortfall?s.shortfall[m]:0)} short`,'bad'])}
+    else{if(od(m-1)>1&&od(m)<=1)it.push(['🔓','Out of debt']);if(od(m-1)<=1&&od(m)>1)it.push(['⚠️','Overdraft opens']);
+      r.goal_status.forEach((G,i)=>{if(mi(G.first_reached_month)===m)it.push([i?'🚀':'🛟',esc(G.name)+' reached'])})}
+    if(m>0){const di=inc[m]-inc[m-1],ti=Math.max(150,.1*Math.abs(inc[m-1]));if(Math.abs(di)>ti)it.push(['💼',`Income ${di>0?'up':'down'} to ${chf(inc[m])} a month`]);
+      const de=ex[m]-ex[m-1],te=Math.max(150,.1*Math.abs(ex[m-1])),spike=k=>k>0&&k<119&&ex[k]-ex[k-1]>Math.max(150,.1*Math.abs(ex[k-1]))&&ex[k]-ex[k+1]>Math.max(150,.1*Math.abs(ex[k-1]));
+      if(spike(m))it.push(['🧾',`Big bill, ${chf(de)} more than usual`]);else if(Math.abs(de)>te&&!spike(m-1))it.push(['🛒',`Spending ${de>0?'up':'down'} to ${chf(ex[m])} a month`])}
+    if(!it.length){const n=inc[m]-ex[m];cls='q';it.push(['',n>=0?`Saved ${chf(n)}`:`${chf(-n)} more out than in`])}
+    rows.push([MON[m%12],cls,it])}
+  return `<table class="rep"><caption>${cap||(Y0()+y)+', month by month'}</caption>${rows.map(R=>`<tr class="${R[1]}"><th scope="row">${R[0]}</th><td>${R[2].map(i=>`<div class="${i[2]||''}"><span>${i[0]}</span>${i[1]}</div>`).join('')}</td></tr>`).join('')}</table>`}
+function turn(){const l=LINES[CUR.line],y=CUR.y,yr=Y0()+y,head=`<p class="on"><i style="background:${l.color}"></i>${esc(l.name)}</p>`;let h='';
+  if(CUR.phase==='choose'){const bal=nwAt(l,y*12-1),known=l.rev>=y*12+12,fm=l.r.sustainable?null:mi(l.r.unsustainable_from),stuck=fm!==null&&fm<y*12;
+    const line=stuck?`The bank has stopped lending on this line. Something has to change.`:bal<0?`You are ${chf(-bal)} in the red.`:`You have ${chf(bal)}.`;
+    const sug=SUG.filter(q=>!LINES.some(x=>x.q===q&&x.at===y*12)).slice(0,5);
+    h=`${head}<h1>${MONL[0]} ${yr}</h1><p>You are ${AGE+y}. ${line} What do you do this year?</p>
+      <form class="free" id="f"><input id="in" placeholder="Write your move in your own words" autocomplete="off" aria-label="Your move"><button class="go" id="play">Play</button></form>
+      <div class="chips">${sug.map(q=>`<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+      <div class="sec"><button class="b" id="keep">${known?'Same as last time':'Nothing new this year'}</button>${y>0?`<button class="b" id="skip">Skip to 2036</button>`:''}</div><div class="msg" id="msg"></div>
+      ${moveCard(l,y)}
+      ${known?monthReport(l,y,`${yr} as you played it here, month by month`):y>0?monthReport(l,y-1,`How you got here: ${yr-1}, month by month`):''}`}
+  else if(CUR.phase==='result'){const d=nwAt(l,y*12+11)-nwAt(l,y*12-1),ev=yearEvents(l,y);
+    h=`${head}<h1>${MONL[11]} ${yr}</h1>${(()=>{const fm=l.r.sustainable?null:mi(l.r.unsustainable_from);return fm!==null&&fm<=y*12+11?`<div class="delta" style="color:var(--coral);font-size:40px">The bank said no</div><p class="mutp">${fm<y*12?'Since '+mon(fm)+'. ':''}Figures below are only on paper.</p>`:`<p style="margin-bottom:0">Net worth this year</p><div class="delta" style="color:${d<0?'var(--coral)':'var(--mint)'}">${d<0?'−':'+'}${chf(Math.abs(d)).slice(4)}</div>`})()}
+      ${moveCard(l,y)}
+      ${monthReport(l,y)}
+      ${ev.filter(e=>e[0]!=='move').map(e=>`<div class="ev ${e[0]}"><span>${e[1]}</span><div>${e[2]}</div></div>`).join('')}
+      <div id="rng"></div>
+      <details class="wd"><summary>Where your money is, end of ${yr}</summary>${whereTable(l,y)}</details>
+      <div class="sec">${y<9?`<button class="go" id="next">Go to ${yr+1}</button><button class="b" id="skip">Skip to 2036</button>`:`<button class="go" id="next">See how it ends</button>`}</div>`}
+  else{const r=l.r,k=r.kpis,best=Math.max(...LINES.filter(x=>x.rev>=120&&x.r.sustainable).map(x=>x.r.kpis.closing_net_worth),-Infinity);
+    h=`${head}<h1>${r.sustainable?'You made it to 2036':'The bank said no'}</h1><p style="margin-bottom:0">${r.sustainable?'You finish this run with':'On paper this run ends at'}</p><div class="delta" style="color:${r.sustainable?'var(--ink)':'var(--coral)'}">${chf(k.closing_net_worth)}</div>${k.closing_net_worth_real!=null?`<p class="mutp" style="margin-top:0">In today's money that is ${chf(k.closing_net_worth_real)}: prices rise over ten years, so the same francs buy less.</p>`:''}
+      <p class="mutp">${r.sustainable?(k.closing_net_worth>=best?'Your best run so far. 👑':`Your best run so far is ${chf(best)}.`):`In ${mon(mi(r.unsustainable_from))} the debt reached the limit and nobody would lend more.`}</p>
+      <div class="ev ${r.sustainable&&k.debt_free_month_index!=null?'good':'bad'}"><span>🔓</span><div>${r.sustainable&&k.debt_free_month_index!=null?(k.debt_free_month_index>0?'Out of debt since '+mon(k.debt_free_month_index):'Never in debt'):'Still in debt at the end'}</div></div>
+      ${r.goal_status.map((G,i)=>`<div class="ev ${G.reached_in_time&&r.sustainable?'good':G.first_reached_month&&r.sustainable?'move':'bad'}"><span>${i?'🚀':'🛟'}</span><div>${esc(G.name)}: ${!r.sustainable||!G.first_reached_month?'not reached':G.reached_in_time?'reached on time, '+mon(mi(G.first_reached_month)):'reached late, '+mon(mi(G.first_reached_month))}</div></div>`).join('')}
+      <div id="rng"></div>
+      ${moveCard(l,-1)}<p style="margin:18px 0 0;font-weight:600">Now tap any station on the board to go back and try a different move.</p>`}
+  $('turn').innerHTML=h;
+  if($('f')){$('f').onsubmit=e=>{e.preventDefault();const q=$('in').value.trim();if(q.length>2)play(q)};$('turn').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('in').value=b.dataset.q;play(b.dataset.q)})}
+  if($('keep'))$('keep').onclick=()=>{l.rev=Math.max(l.rev,y*12+12);CUR.phase='result';render()};
+  if($('next'))$('next').onclick=()=>{if(y<9){CUR.y++;CUR.phase='choose'}else CUR.phase='end';render()};
+  if($('edit'))$('edit').onclick=()=>editNumbers(l);
+  if($('skip'))$('skip').onclick=()=>{l.rev=120;CUR={line:CUR.line,y:9,phase:'end'};render()}}
+// the economy around you in the year on screen: always visible, one point per month
+let WORLD=null;const WM=[['prices','Prices, against today',1],['wages','Wages, against today',1],['loan_rate','Interest on your overdraft',0],['unemployment','Unemployment',0]];
+function world(){if(!WORLD)return;const y=CUR.y,a=y*12,pc=(v,sg)=>(v<-.00049?'−':sg&&v>.00049?'+':'')+Math.abs(v*100).toFixed(1)+'%',W=220,H=64;
+  $('world').hidden=false;$('wyear').textContent=Y0()+y;$('wn').textContent=WORLD.n_worlds.toLocaleString('en')+(WORLD.world_source&&WORLD.world_source!=='var_lab_b0'?' built-in stress (estimated economies file missing)':'');
+  $('wgrid').innerHTML=WM.map(([k,lab,sg])=>{const S=WORLD.series[k],lo=Math.min(...S.p5,...S.central),hi=Math.max(...S.p95,...S.central),x=i=>10+(W-20)*i/11,yy=v=>5+(H-10)*(1-(v-lo)/((hi-lo)||1)),ix=[...Array(12)].map((_,i)=>a+i);
+    const P=f=>ix.map((m,i)=>`${x(i).toFixed(1)},${yy(f(m)).toFixed(1)}`),c0=S.central[a],c1=S.central[a+11];
+    return `<div class="wc"><div class="wl">${lab}</div><div class="wv">${Math.abs(c1-c0)<.0005?pc(c1,sg):pc(c0,sg)+' to '+pc(c1,sg)}</div>
+      <svg viewBox="0 0 ${W} ${H+16}" role="img" aria-label="${lab}, ${Y0()+y}: ${pc(c0,sg)} in January, ${pc(c1,sg)} in December"><polygon points="${P(m=>S.p95[m]).join(' ')} ${P(m=>S.p5[m]).reverse().join(' ')}" fill="var(--rule)"/>${lo<0&&hi>0?`<line x1="10" x2="${W-10}" y1="${yy(0)}" y2="${yy(0)}" stroke="var(--mut)" stroke-dasharray="2 4"/>`:''}<polyline points="${P(m=>S.central[m]).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      ${ix.map((m,i)=>`<text x="${x(i)}" y="${H+13}" text-anchor="middle">${MON[i][0]}</text><rect x="${x(i)-9}" y="0" width="18" height="${H+16}" fill="transparent"><title>${mon(m)}: ${pc(S.central[m],sg)}. 9 in 10 economies: ${pc(S.p5[m],sg)} to ${pc(S.p95[m],sg)}</title></rect>`).join('')}</svg>
+      <div class="ws">${Math.abs(c1-c0)<.0005?'all year':'January to December'}. Other economies by December: ${pc(S.p5[a+11],sg)} to ${pc(S.p95[a+11],sg)}</div></div>`}).join('')}
+function render(){drawMap();hud();turn();fillRange();runs();world();save()}
+
+/* ---------- correcting the twin's numbers (no AI: straight to the simulator) ---------- */
+const FIELDS={flow:[['amount','Amount, CHF']],transfer:[['amount','Amount a month, CHF']],job:[['gross_annual','Gross salary a year']],asset:[['amount','Price'],['rate','Value change a year, %',100]],loan:[['amount','Loan amount'],['rate','Interest a year, %',100],['term_months','Years to repay',1/12]]};
+function editNumbers(l){const n=l.described.length,first=l.actions.length-n,rows=[];
+  l.actions.slice(first).forEach((a,k)=>{const fs=a.kind==='change'?(a.op==='set'?[['amount','New amount a month']]:a.op==='scale'?[['factor','Multiply by']]:[]):FIELDS[a.kind]||[];
+    fs.forEach(([f,lab,mul])=>{if(a[f]==null)return;const v=a[f]*(mul||1);rows.push(`<label style="display:grid;grid-template-columns:1fr 130px;gap:8px;align-items:center;font-weight:400;font-size:14.5px;margin-top:6px"><span>${esc(a.label||l.described[k].name)}: ${lab}</span><input data-k="${first+k}" data-f="${f}" data-mul="${mul||1}" type="number" step="any" value="${+v.toFixed(4)}" style="border:2px solid var(--ink);border-radius:10px;padding:5px 8px;width:100%"></label>`)})});
+  $('editbox').innerHTML=rows.length?`<form id="ef">${rows.join('')}<div style="margin-top:10px;display:flex;gap:8px"><button class="go" style="padding:8px 16px;font-size:15px">Play again with these numbers</button></div><div class="msg" id="emsg"></div></form>`:'<p style="font-weight:400;font-size:14px">This move has no amounts to change.</p>';
+  if($('edit'))$('edit').style.display='none';
+  if($('ef'))$('ef').onsubmit=async e=>{e.preventDefault();if(BUSY)return;BUSY=true;$('emsg').innerHTML='<span class="dots">Replaying</span>';
+    const acts=JSON.parse(JSON.stringify(l.actions));$('ef').querySelectorAll('input').forEach(i=>{const a=acts[+i.dataset.k],f=i.dataset.f,v=parseFloat(i.value)/(+i.dataset.mul);if(!isFinite(v))return;
+      if(Math.abs(v-a[f])>1e-9){a[f]=f==='term_months'?Math.round(v):v;a.sources={...(a.sources||{}),[f]:'user'};if(a.refs)delete a.refs[f]}});
+    try{const d=await api('/plan',{profile_id:PID,name:l.name,actions:acts,describe_from:first,lang:'en'});l.actions=d.actions;l.described=d.described;l.r=d.plan;l.notes=(l.notes||[]).filter(x=>x.startsWith('Not included')).concat(d.warnings||[]);l.rev=Math.min(l.rev,l.at+12);l.fan=null;l.fanErr=false;BUSY=false;CUR={line:LINES.indexOf(l),y:l.at/12,phase:'result'};render();fan(l)}
+    catch(err){BUSY=false;$('emsg').className='msg err';$('emsg').textContent=err.message}}}
+
+/* ---------- playing a move ---------- */
+function busy(on){BUSY=on;['play','in','keep','skip'].forEach(i=>{if($(i))$(i).disabled=on});const m=$('msg');if(m){m.className='msg';m.innerHTML=on?'<span class="dots">The twin is working out what that means</span>':''}}
+function fail(t){busy(false);const m=$('msg');if(m){m.className='msg err';m.textContent=t}}
+function nextLane(parent){const used=new Set(LINES.map(l=>l.lane)),pl=LINES[parent].lane,dir=pl<0?-1:1;return OFF.filter(o=>!used.has(o)).sort((a,b)=>Math.abs(a-pl)-Math.abs(b-pl)||(b-a)*dir)[0]??(Math.max(...used)+1)}
+function addLine(o){o.lane=nextLane(o.parent);o.color=COL[(LINES.length-1)%COL.length];LINES.push(o);return LINES.length-1}
+async function play(q){const li=CUR.line,m=CUR.y*12;busy(true);
+  try{const d=await api('/ai/ask',{profile_id:PID,question:q,at_month:m,base_actions:LINES[li].actions,lang:'en',explain:false});
+    const p=d.comparison&&d.comparison.plans.find(x=>x.plan_id==='ask');
+    if(!p||!((d.actions||[]).length||(d.ended||[]).length))return fail(Object.keys(d.assumptions||{}).length?'That changes a guess about the world, not your life. Guesses live under “Numbers & trust”.':(d.not_supported||'The twin cannot play that move yet. Try a job, studies, a move, a purchase or a spending change.'));
+    const notes=[];if(d.not_supported)notes.push('Not included: '+d.not_supported);(d.warnings||[]).forEach(w=>notes.push(w));
+    const i=addLine({name:d.plan.name,q,read:d.understood_as,parent:li,at:m,rev:m+12,actions:d.plan.actions,described:d.actions,notes,r:p});BUSY=false;CUR={line:i,y:CUR.y,phase:'result'};render();fan(LINES[i])}
+  catch(e){fail(e.message)}}
+async function addExample(id){const ex=EX.find(e=>e.id===id);const d=await api('/compare',{profile_id:PID,plans:[{id:'ask',name:EXQ[id][0],actions:ex.actions}]});
+  return addLine({name:EXQ[id][0],q:EXQ[id][1],demo:true,parent:0,at:0,rev:120,actions:ex.actions,described:ex.described,notes:[],r:d.plans[0]})}
+
+/* ---------- start ---------- */
+async function init(fresh){
+  try{const [tw,cmp,ex,as]=await Promise.all([api('/twin/'+PID),api('/compare',{profile_id:PID,plans:[{id:'baseline',name:'Carry on as today'}]}),api('/examples'),api('/assumptions')]);CAP=(as.find(a=>a.key==='credit_cap_chf')||{value:40000}).value;
+    EX=ex;START=cmp.start_month;TODAY=tw.buckets.cash.value;AGE=tw.identity.age;NAME=tw.identity.display_name;NET=tw.diagnostics.baseline_monthly_net_chf;
+    $('who').textContent=`You are ${NAME}, ${AGE}, ${tw.identity.city}. ${NET<0?`Every month costs ${chf(-NET)} more than you earn.`:''}`;
+    let s=null;try{s=fresh?null:JSON.parse(localStorage.getItem('forkcast-game:'+PID))}catch(e){}
+    if(s&&s.LINES&&s.LINES.length){LINES=s.LINES;LINES[0].r=cmp.plans[0];CUR=s.CUR&&LINES[s.CUR.line]?s.CUR:{line:0,y:0,phase:'choose'}}
+    else{LINES=[{name:'Carry on as today',parent:null,at:0,lane:0,rev:0,color:'#8d96a3',actions:[],r:cmp.plans[0]}];CUR={line:0,y:0,phase:'choose'}}
+    LINES.forEach(l=>{l.fanBusy=false});render();fanAll();api('/world').then(w=>{if(w&&w.series){WORLD=w;world()}}).catch(()=>{});const u=new URLSearchParams(location.search);
+    if(u.has('demo')&&LINES.length===1){await $('demo').onclick();if(u.get('ask')){CUR={line:+u.get('l')||0,y:(+u.get('m')||0)/12,phase:'choose'};render();$('in').value=u.get('ask');await play(u.get('ask'));if(u.has('end')){LINES[CUR.line].rev=120;CUR.phase='end';CUR.y=9;render()}}else if(u.has('m')&&LINES[+u.get('l')||0]){CUR={line:+u.get('l')||0,y:+u.get('m')/12,phase:'choose'};render()}}}
+  catch(e){$('turn').innerHTML=`<h1>Could not start</h1><p>${esc(e.message)}</p>`}}
+$('reset').onclick=()=>{localStorage.removeItem('forkcast-game:'+PID);init(true)};
+$('demo').onclick=async()=>{$('demo').disabled=true;try{for(const id of Object.keys(EXQ))if(!LINES.some(l=>l.q===EXQ[id][1]&&l.at===0))await addExample(id)}catch(e){}$('demo').disabled=false;render();fanAll()};
+init();
+</script>
+</body></html>

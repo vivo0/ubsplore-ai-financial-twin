@@ -1,0 +1,9 @@
+region,gross_annual,effective_rate,note
+CH-VD,0,0.00,"Imposte sul reddito (federale+cantonale+comunale) in % del lordo, persona sola a Losanna. Solo il punto a 100.000 e verificato: 16.721 CHF = 16,7% (calcolatore ufficiale AFC/ESTV 2026, riportato da investinghero.ch, letto il 2026-12-03). Gli altri punti sono indicativi: da sostituire con il calcolatore swisstaxcalculator.estv.admin.ch"
+CH-VD,20000,0.00,indicativo
+CH-VD,40000,0.05,indicativo
+CH-VD,60000,0.095,indicativo
+CH-VD,80000,0.135,indicativo
+CH-VD,100000,0.167,verificato
+CH-VD,150000,0.22,indicativo
+CH-VD,250000,0.28,indicativo

@@ -1,0 +1,381 @@
+[
+ {
+  "id": "work_now",
+  "name": "Lavoro a tempo pieno subito",
+  "description": "Lascia gli studi e il lavoretto e inizia un impiego a tempo pieno.",
+  "actions": [
+   {
+    "label": "Full-time job",
+    "kind": "job",
+    "currency": "CHF",
+    "tax_region": "CH-VD",
+    "replaces": [
+     "salary_or_support"
+    ],
+    "refs": {
+     "gross_annual": "@salary_entry_gross",
+     "growth_real": "@salary_entry_growth_real"
+    },
+    "sources": {
+     "gross_annual": "registry",
+     "growth_real": "registry"
+    }
+   },
+   {
+    "kind": "change",
+    "op": "stop",
+    "target": "education"
+   },
+   {
+    "label": "Work-related costs",
+    "kind": "flow",
+    "direction": "out",
+    "cadence": "monthly",
+    "category": "work_costs",
+    "essential": true,
+    "refs": {
+     "amount": "@work_extra_costs_monthly"
+    },
+    "sources": {
+     "amount": "registry"
+    }
+   }
+  ]
+ },
+ {
+  "id": "master",
+  "name": "Master a tempo pieno, poi lavoro",
+  "description": "Due anni di master tenendo il lavoretto, poi un impiego a tempo pieno.",
+  "actions": [
+   {
+    "kind": "change",
+    "op": "stop",
+    "target": "education"
+   },
+   {
+    "label": "Tuition fees",
+    "kind": "flow",
+    "direction": "out",
+    "cadence": "yearly",
+    "months": [
+     2,
+     9
+    ],
+    "category": "tuition",
+    "essential": true,
+    "refs": {
+     "amount": "@tuition_semester",
+     "end": "@master_duration_months"
+    },
+    "sources": {
+     "amount": "registry",
+     "end": "registry"
+    }
+   },
+   {
+    "label": "Study material",
+    "kind": "flow",
+    "direction": "out",
+    "cadence": "yearly",
+    "months": [
+     2,
+     9
+    ],
+    "category": "study_material",
+    "essential": true,
+    "refs": {
+     "amount": "@study_material_semester",
+     "end": "@master_duration_months"
+    },
+    "sources": {
+     "amount": "registry",
+     "end": "registry"
+    }
+   },
+   {
+    "label": "Job after the master's",
+    "kind": "job",
+    "currency": "CHF",
+    "tax_region": "CH-VD",
+    "replaces": [
+     "salary_or_support"
+    ],
+    "refs": {
+     "start": "@master_duration_months",
+     "gross_annual": "@salary_master_gross",
+     "growth_real": "@salary_master_growth_real"
+    },
+    "sources": {
+     "start": "registry",
+     "gross_annual": "registry",
+     "growth_real": "registry"
+    }
+   },
+   {
+    "label": "Work-related costs",
+    "kind": "flow",
+    "direction": "out",
+    "cadence": "monthly",
+    "category": "work_costs",
+    "essential": true,
+    "refs": {
+     "start": "@master_duration_months",
+     "amount": "@work_extra_costs_monthly"
+    },
+    "sources": {
+     "start": "registry",
+     "amount": "registry"
+    }
+   }
+  ]
+ },
+ {
+  "id": "abroad",
+  "name": "Trasferimento all'estero (Berlino)",
+  "description": "Lascia gli studi, si trasferisce e lavora a tempo pieno in euro.",
+  "actions": [
+   {
+    "label": "Moving costs and deposit",
+    "kind": "flow",
+    "direction": "out",
+    "cadence": "once",
+    "refs": {
+     "amount": "@relocation_cost"
+    },
+    "sources": {
+     "amount": "registry"
+    }
+   },
+   {
+    "label": "Job in Berlin",
+    "kind": "job",
+    "currency": "EUR",
+    "tax_region": "DE-flat",
+    "replaces": [
+     "salary_or_support"
+    ],
+    "refs": {
+     "gross_annual": "@abroad_salary_gross_eur",
+     "growth_real": "@abroad_growth_real"
+    },
+    "sources": {
+     "gross_annual": "registry",
+     "growth_real": "registry"
+    }
+   },
+   {
+    "kind": "change",
+    "op": "stop",
+    "target": "education"
+   },
+   {
+    "kind": "change",
+    "op": "set",
+    "target": "housing_rent",
+    "currency": "EUR",
+    "refs": {
+     "amount": "@abroad_rent_eur"
+    },
+    "sources": {
+     "amount": "registry"
+    }
+   },
+   {
+    "kind": "change",
+    "op": "set",
+    "target": "health_insurance",
+    "currency": "EUR",
+    "refs": {
+     "amount": "@abroad_health_eur"
+    },
+    "sources": {
+     "amount": "registry"
+    }
+   },
+   {
+    "kind": "change",
+    "op": "scale",
+    "target": "*",
+    "refs": {
+     "factor": "@abroad_cost_factor"
+    },
+    "sources": {
+     "factor": "registry"
+    }
+   }
+  ]
+ },
+ {
+  "id": "master_parttime",
+  "name": "Master part-time lavorando al 50%",
+  "description": "Via di mezzo: tre anni di master con un impiego a meta tempo, poi tempo pieno con il master.",
+  "actions": [
+   {
+    "kind": "change",
+    "op": "stop",
+    "target": "education"
+   },
+   {
+    "label": "Tuition fees",
+    "kind": "flow",
+    "direction": "out",
+    "cadence": "yearly",
+    "months": [
+     2,
+     9
+    ],
+    "category": "tuition",
+    "essential": true,
+    "refs": {
+     "amount": "@tuition_semester",
+     "end": "@master_parttime_months"
+    },
+    "sources": {
+     "amount": "registry",
+     "end": "registry"
+    }
+   },
+   {
+    "label": "Study material",
+    "kind": "flow",
+    "direction": "out",
+    "cadence": "yearly",
+    "months": [
+     2,
+     9
+    ],
+    "category": "study_material",
+    "essential": true,
+    "refs": {
+     "amount": "@study_material_semester",
+     "end": "@master_parttime_months"
+    },
+    "sources": {
+     "amount": "registry",
+     "end": "registry"
+    }
+   },
+   {
+    "label": "50% job",
+    "kind": "job",
+    "currency": "CHF",
+    "tax_region": "CH-VD",
+    "replaces": [
+     "salary_or_support"
+    ],
+    "refs": {
+     "gross_annual": "@salary_entry_gross",
+     "growth_real": "@salary_entry_growth_real",
+     "end": "@master_parttime_months",
+     "share": "@parttime_share"
+    },
+    "sources": {
+     "gross_annual": "registry",
+     "growth_real": "registry",
+     "end": "registry",
+     "share": "registry"
+    }
+   },
+   {
+    "label": "Job after the master's",
+    "kind": "job",
+    "currency": "CHF",
+    "tax_region": "CH-VD",
+    "replaces": [
+     "salary_or_support"
+    ],
+    "refs": {
+     "start": "@master_parttime_months",
+     "gross_annual": "@salary_master_gross",
+     "growth_real": "@salary_master_growth_real"
+    },
+    "sources": {
+     "start": "registry",
+     "gross_annual": "registry",
+     "growth_real": "registry"
+    }
+   },
+   {
+    "label": "Work-related costs",
+    "kind": "flow",
+    "direction": "out",
+    "cadence": "monthly",
+    "category": "work_costs",
+    "essential": true,
+    "refs": {
+     "amount": "@work_extra_costs_monthly"
+    },
+    "sources": {
+     "amount": "registry"
+    }
+   }
+  ]
+ },
+ {
+  "id": "frugal",
+  "name": "Strategia: taglio del superfluo",
+  "description": "Riduce ristoranti, acquisti, svago e viaggi di una quota fissa.",
+  "actions": [
+   {
+    "kind": "change",
+    "op": "scale",
+    "target": "restaurants",
+    "refs": {
+     "factor": "@frugal_factor"
+    },
+    "sources": {
+     "factor": "registry"
+    }
+   },
+   {
+    "kind": "change",
+    "op": "scale",
+    "target": "retail",
+    "refs": {
+     "factor": "@frugal_factor"
+    },
+    "sources": {
+     "factor": "registry"
+    }
+   },
+   {
+    "kind": "change",
+    "op": "scale",
+    "target": "leisure",
+    "refs": {
+     "factor": "@frugal_factor"
+    },
+    "sources": {
+     "factor": "registry"
+    }
+   },
+   {
+    "kind": "change",
+    "op": "scale",
+    "target": "travel",
+    "refs": {
+     "factor": "@frugal_factor"
+    },
+    "sources": {
+     "factor": "registry"
+    }
+   }
+  ]
+ },
+ {
+  "id": "invest_monthly",
+  "name": "Strategia: investimento mensile",
+  "description": "Ogni mese sposta una somma dalla liquidita agli investimenti, se non c'e debito e resta la riserva.",
+  "actions": [
+   {
+    "kind": "transfer",
+    "refs": {
+     "amount": "@invest_monthly"
+    },
+    "sources": {
+     "amount": "registry"
+    }
+   }
+  ]
+ }
+]

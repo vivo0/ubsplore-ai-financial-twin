@@ -1,0 +1,285 @@
+[
+  {
+    "id": "work_now",
+    "name": "Lavoro a tempo pieno subito",
+    "description": "Lascia gli studi e il lavoretto e inizia un impiego a tempo pieno.",
+    "catalog_ids": [
+      "S011"
+    ],
+    "effects": [
+      {
+        "type": "add_job",
+        "label": "Impiego a tempo pieno",
+        "refs": {
+          "gross_annual": "@salary_entry_gross",
+          "growth_real": "@salary_entry_growth_real"
+        },
+        "replaces": [
+          "salary_or_support"
+        ]
+      },
+      {
+        "type": "remove_expense",
+        "category": "education"
+      },
+      {
+        "type": "add_expense",
+        "category": "work_costs",
+        "label": "Costi legati al lavoro",
+        "essential": true,
+        "refs": {
+          "amount": "@work_extra_costs_monthly"
+        }
+      }
+    ]
+  },
+  {
+    "id": "master",
+    "name": "Master a tempo pieno, poi lavoro",
+    "description": "Due anni di master tenendo il lavoretto, poi un impiego a tempo pieno.",
+    "catalog_ids": [
+      "S001"
+    ],
+    "effects": [
+      {
+        "type": "remove_expense",
+        "category": "education"
+      },
+      {
+        "type": "schedule_expense",
+        "category": "tuition",
+        "label": "Tasse semestrali",
+        "months": [
+          2,
+          9
+        ],
+        "essential": true,
+        "refs": {
+          "amount": "@tuition_semester",
+          "end": "@master_duration_months"
+        }
+      },
+      {
+        "type": "schedule_expense",
+        "category": "study_material",
+        "label": "Materiale di studio",
+        "months": [
+          2,
+          9
+        ],
+        "essential": true,
+        "refs": {
+          "amount": "@study_material_semester",
+          "end": "@master_duration_months"
+        }
+      },
+      {
+        "type": "add_job",
+        "label": "Impiego dopo il master",
+        "refs": {
+          "start": "@master_duration_months",
+          "gross_annual": "@salary_master_gross",
+          "growth_real": "@salary_master_growth_real"
+        },
+        "replaces": [
+          "salary_or_support"
+        ]
+      },
+      {
+        "type": "add_expense",
+        "category": "work_costs",
+        "label": "Costi legati al lavoro",
+        "essential": true,
+        "refs": {
+          "start": "@master_duration_months",
+          "amount": "@work_extra_costs_monthly"
+        }
+      }
+    ]
+  },
+  {
+    "id": "abroad",
+    "name": "Trasferimento all'estero (Berlino)",
+    "description": "Lascia gli studi, si trasferisce e lavora a tempo pieno in euro.",
+    "catalog_ids": [
+      "S023"
+    ],
+    "effects": [
+      {
+        "type": "one_off",
+        "label": "Trasloco e cauzione",
+        "refs": {
+          "amount": "@relocation_cost"
+        },
+        "factor": -1
+      },
+      {
+        "type": "add_job",
+        "label": "Impiego a Berlino",
+        "currency": "EUR",
+        "tax_region": "DE-flat",
+        "refs": {
+          "gross_annual": "@abroad_salary_gross_eur",
+          "growth_real": "@abroad_growth_real"
+        },
+        "replaces": [
+          "salary_or_support"
+        ]
+      },
+      {
+        "type": "remove_expense",
+        "category": "education"
+      },
+      {
+        "type": "set_expense",
+        "category": "housing_rent",
+        "currency": "EUR",
+        "refs": {
+          "amount": "@abroad_rent_eur"
+        }
+      },
+      {
+        "type": "set_expense",
+        "category": "health_insurance",
+        "currency": "EUR",
+        "refs": {
+          "amount": "@abroad_health_eur"
+        }
+      },
+      {
+        "type": "scale_expense",
+        "category": "*",
+        "refs": {
+          "factor": "@abroad_cost_factor"
+        }
+      }
+    ]
+  },
+  {
+    "id": "master_parttime",
+    "name": "Master part-time lavorando al 50%",
+    "description": "Via di mezzo: tre anni di master con un impiego a meta tempo, poi tempo pieno con il master.",
+    "catalog_ids": [
+      "S001",
+      "S011"
+    ],
+    "effects": [
+      {
+        "type": "remove_expense",
+        "category": "education"
+      },
+      {
+        "type": "schedule_expense",
+        "category": "tuition",
+        "label": "Tasse semestrali",
+        "months": [
+          2,
+          9
+        ],
+        "essential": true,
+        "refs": {
+          "amount": "@tuition_semester",
+          "end": "@master_parttime_months"
+        }
+      },
+      {
+        "type": "schedule_expense",
+        "category": "study_material",
+        "label": "Materiale di studio",
+        "months": [
+          2,
+          9
+        ],
+        "essential": true,
+        "refs": {
+          "amount": "@study_material_semester",
+          "end": "@master_parttime_months"
+        }
+      },
+      {
+        "type": "add_job",
+        "label": "Impiego al 50%",
+        "refs": {
+          "gross_annual": "@salary_entry_gross",
+          "growth_real": "@salary_entry_growth_real",
+          "factor": "@parttime_share",
+          "end": "@master_parttime_months"
+        },
+        "replaces": [
+          "salary_or_support"
+        ]
+      },
+      {
+        "type": "add_job",
+        "label": "Impiego dopo il master",
+        "refs": {
+          "start": "@master_parttime_months",
+          "gross_annual": "@salary_master_gross",
+          "growth_real": "@salary_master_growth_real"
+        },
+        "replaces": [
+          "salary_or_support"
+        ]
+      },
+      {
+        "type": "add_expense",
+        "category": "work_costs",
+        "label": "Costi legati al lavoro",
+        "essential": true,
+        "refs": {
+          "amount": "@work_extra_costs_monthly"
+        }
+      }
+    ]
+  },
+  {
+    "id": "frugal",
+    "name": "Strategia: taglio del superfluo",
+    "description": "Riduce ristoranti, acquisti, svago e viaggi di una quota fissa.",
+    "catalog_ids": [],
+    "effects": [
+      {
+        "type": "scale_expense",
+        "category": "restaurants",
+        "refs": {
+          "factor": "@frugal_factor"
+        }
+      },
+      {
+        "type": "scale_expense",
+        "category": "retail",
+        "refs": {
+          "factor": "@frugal_factor"
+        }
+      },
+      {
+        "type": "scale_expense",
+        "category": "leisure",
+        "refs": {
+          "factor": "@frugal_factor"
+        }
+      },
+      {
+        "type": "scale_expense",
+        "category": "travel",
+        "refs": {
+          "factor": "@frugal_factor"
+        }
+      }
+    ]
+  },
+  {
+    "id": "invest_monthly",
+    "name": "Strategia: investimento mensile",
+    "description": "Ogni mese sposta una somma dalla liquidita agli investimenti, se non c'e debito e resta la riserva.",
+    "catalog_ids": [],
+    "effects": [
+      {
+        "type": "monthly_investment",
+        "refs": {
+          "amount": "@invest_monthly"
+        }
+      }
+    ]
+  }
+]

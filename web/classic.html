@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UBSplore: numbers and trust</title>
+<link rel="icon" type="image/svg+xml" href="/ubsplore-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<script>try{const t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('forkcast-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/* Same family as the game on "/": indigo ink on lilac, coin yellow, Bricolage.
+   Rule of the page: a thick ink outline means "you can operate this"; data sits on flat panels. */
+:root{color-scheme:light;
+--bg:light-dark(#efeaff,#100c30);--card:light-dark(#ffffff,#1a1548);--ink:light-dark(#1b1464,#ece8ff);--mut:light-dark(#5e5a8a,#a9a4d6);
+--rule:light-dark(#d5cdf5,#342d78);--grid:light-dark(#ebe7fa,#2a2466);--axis:light-dark(#b3abde,#5148a3);
+--violet:light-dark(#5b3df5,#8f7bff);--coin:#ffc93c;--coinink:#1b1464;
+--s1:light-dark(#0072ce,#338ced);--s2:light-dark(#e8590c,#e76624);--s3:light-dark(#00966c,#00a888);--s4:light-dark(#b8860b,#d28e05);--s0:light-dark(#8d96a3,#8f95b8);
+--crit:light-dark(#e5383f,#ff6b70);--crittx:light-dark(#b8232a,#ff9a9d);--goodtx:light-dark(#06755c,#4fd6b3);--tint-bad:light-dark(#ffe0e1,#4a1d3d)}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+h1{font-size:clamp(32px,4.6vw,56px);font-weight:800;line-height:1.02;letter-spacing:-.025em;margin:0 0 14px;max-width:21ch;text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0 0 8px;max-width:34ch;text-wrap:balance}
+h3{font-size:17px;font-weight:800;margin:0 0 4px}
+p{margin:0 0 10px;max-width:78ch} .mut{color:var(--mut)} .small{font-size:14px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--rule);display:flex;gap:6px 20px;align-items:center;padding:10px 26px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.section-picker{display:none}
+header nav{display:flex;gap:4px 16px;flex-wrap:wrap} header nav a{color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;padding:4px 0;border-bottom:3px solid transparent}
+header nav a:hover{color:var(--ink);border-color:var(--coin)}
+header .right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* operable things: thick ink outline, as in the game */
+button,input[type=text]{font:inherit;color:inherit}
+.b,input[type=text]{border:3px solid var(--ink);border-radius:14px;background:var(--card);padding:6px 14px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink)}
+.b{cursor:pointer;display:inline-block} .b:hover{background:var(--coin);color:var(--coinink)} .b:disabled{opacity:.5;cursor:wait}
+.go{border:3px solid var(--ink);border-radius:16px;background:var(--violet);color:#fff;padding:9px 20px;font-weight:800;font-size:16px;cursor:pointer}
+.go:hover{filter:brightness(.9)} .go:disabled{opacity:.6;cursor:wait}
+:root[data-theme=dark] .go{color:#100c30}
+input[type=text]{font-weight:400;padding:8px 14px}
+
+main{max-width:1280px;margin:0 auto;padding:10px 26px 50px}
+section{padding:44px 0 8px}
+.panel{background:var(--card);border-radius:20px;padding:18px 20px}
+.grid{display:grid;gap:16px} .g2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media(max-width:900px){.g2{grid-template-columns:1fr}}
+
+/* figures in a row, separated by rules instead of boxed in cards */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:22px 0;border-top:3px solid var(--ink)}
+.facts div{padding:12px 18px 4px 0} .facts div+div{padding-left:18px;border-left:2px solid var(--rule)}
+.facts dt{font-size:14px;color:var(--mut)} .facts dd{margin:0;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.facts dd.neg{color:var(--crittx)} .facts small{display:block;font-size:13.5px;color:var(--mut);line-height:1.35}
+@media(max-width:640px){.facts div+div{padding-left:0;border-left:0;border-top:2px solid var(--rule)}}
+
+/* compare: results on the left, the guesses you can move stay in view on the right */
+.split{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start;margin-top:16px}
+.split>.col{display:grid;gap:16px;min-width:0}
+.guess{position:sticky;top:76px;background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 var(--ink)}
+@media(max-width:1020px){.split{grid-template-columns:1fr}.guess{position:static}}
+.guess label{display:grid;grid-template-columns:1fr auto;gap:0 10px;font-size:14.5px;margin-top:12px}
+.guess label b{font-variant-numeric:tabular-nums} .guess label.moved b{background:var(--coin);color:var(--coinink);border-radius:6px;padding:0 6px}
+.guess input{grid-column:1/3;width:100%;accent-color:var(--violet);margin:4px 0 0}
+
+/* plans ranked by where they end */
+.rank{display:grid;grid-template-columns:max-content minmax(120px,1fr) max-content minmax(0,1.25fr);gap:10px 16px;align-items:center}
+.rank .nm{font-weight:600;display:flex;gap:8px;align-items:center} .rank .val{font-weight:800;font-size:19px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rank .trk{position:relative;height:16px} .rank .trk i{position:absolute;top:0;bottom:0;border-radius:4px} .rank .trk u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--axis)}
+.rank .st{font-size:14px;display:flex;gap:6px;align-items:baseline} .rank .st b{font-size:15px}
+@media(max-width:700px){.rank{grid-template-columns:1fr auto}.rank .trk{grid-column:1/3}.rank .st{grid-column:1/3;margin-bottom:8px}}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--c);display:inline-block;flex:none}
+.ic-good{color:var(--goodtx)} .ic-bad{color:var(--crittx)}
+
+svg{display:block;width:100%;height:auto;overflow:visible} svg text{font:13px "Bricolage Grotesque",system-ui,sans-serif;fill:var(--mut)}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px;margin:8px 0 4px;color:var(--mut)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:9px 12px;border-radius:12px;font-size:13.5px;line-height:1.5;z-index:20;display:none;max-width:320px;font-variant-numeric:tabular-nums}
+.tip .dot{border:1.5px solid var(--bg)}
+table{border-collapse:collapse;width:100%;font-size:14px} th,td{text-align:left;padding:7px 10px 7px 0;border-top:2px solid var(--rule);vertical-align:top} th{border-top:0;font-weight:600;color:var(--mut)} td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+details{margin-top:12px} summary{cursor:pointer;font-weight:600}
+.badge{font-size:12px;border-radius:6px;padding:0 6px;border:1.5px solid var(--rule);color:var(--mut);white-space:nowrap}
+.badge.team_assumption{background:light-dark(#fff1c7,#4a3d10);border:1.5px dashed light-dark(#a07700,#d2a52a);color:light-dark(#6b5000,#ffd97a)}
+.answer{font-size:18px;line-height:1.5} .ask{display:flex;gap:8px;margin-top:14px} .ask input{flex:1;min-width:0;border-radius:18px;padding:11px 16px}
+.sugg{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0} .sugg button{border:2px solid var(--ink);border-radius:99px;background:var(--bg);padding:4px 12px;font-size:14px;cursor:pointer} .sugg button:hover{background:var(--coin);color:var(--coinink)}
+.note{border-left:4px solid var(--coin);padding:2px 0 2px 12px;font-size:14.5px;margin-top:12px}
+.err{color:var(--crittx);font-weight:600}
+.empty{border:3px dashed var(--rule);border-radius:20px;padding:26px;color:var(--mut);text-align:center}
+footer{max-width:1280px;margin:0 auto;padding:0 26px 50px;color:var(--mut);font-size:13.5px} footer p{max-width:100ch}
+@media(max-width:640px), (max-height:540px) and (pointer:coarse){
+  html{scroll-padding-top:12px}
+  header{position:static;gap:8px;padding:12px 14px}
+  header nav{order:1;width:100%;gap:0 16px}
+  header nav a{display:none}
+  .section-picker{display:flex;align-items:center;gap:8px;width:100%;font-size:14px;color:var(--mut)}
+  .section-picker select{flex:1;min-height:44px;padding:0 10px;border:2px solid var(--rule);border-radius:12px;background:var(--card);font:inherit;color:var(--ink)}
+  header .right{margin:0;gap:6px}
+  main,footer{padding-inline:14px}
+  section{padding-top:26px}
+  .panel,.guess{min-width:0;padding:14px}
+  .g2,.split,.facts{grid-template-columns:minmax(0,1fr)}
+  .b,.go,.sugg button,summary,.guess input{min-height:44px}
+  input[type=text]{min-height:44px;font-size:16px}
+  #lanes,#bebar,#tornado,#ftbl{max-width:100%;overflow-x:auto}
+  #lanes svg,#bebar svg,#tornado svg{min-width:580px}
+  .tip{max-width:calc(100vw - 16px)}
+}
+.brand{display:inline-flex;align-items:center;gap:.3em;font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em}
+:root[data-theme=dark] .brand{background:white;border-radius:4px;padding:4px 6px}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><svg viewBox="-1 -1 317 66" width="6.24em" height="1.3em" role="img" aria-label="UBSplore"><use href="/ubsplore-mark.svg#wordmark" /></svg></a>
+  <nav aria-label="Sections"><a href="#today">Today</a><a href="#compare">Compare</a><a href="#breakeven">Break-even</a><a href="#futures">Futures</a><a href="#matters">What matters</a><a href="#ask">Ask</a><a href="#trust">Trust</a></nav>
+  <div class="right"><a class="b" href="/">Play the game</a><input id="pid" type="text" value="P00001" size="7" aria-label="Profile id"><button class="b" id="load">Load profile</button><button class="b" id="theme"></button></div>
+</header>
+<main>
+<section id="today">
+  <h1 id="headline">Loading the twin</h1>
+  <p id="sub" class="mut"></p>
+  <dl class="facts" id="tiles"></dl>
+  <div class="grid g2">
+    <div class="panel"><h3>Bank account, last 24 months</h3><p class="mut small" id="histsub"></p><div id="hist"></div></div>
+    <div class="panel"><h3>Where the money goes each month</h3><p class="mut small">The eight largest categories, CHF a month.</p><div id="spend"></div></div>
+  </div>
+</section>
+
+<section id="compare">
+  <h2>One choice, several lives: where each plan ends after 10 years</h2>
+  <p class="mut">Central world, no random events. Every plan uses the same guesses. Move one on the right and everything recalculates.</p>
+  <div class="split">
+    <div class="col">
+      <div class="panel"><h3>Net worth at the end of year 10</h3><div class="rank" id="cards" style="margin-top:12px"></div></div>
+      <div class="panel"><h3>Net worth, month by month</h3><div class="legend" id="legend"></div><div id="chart"></div>
+        <h3 style="margin-top:22px">Months in debt</h3><p class="mut small">Red: a loan is open. ✕: the credit limit is reached and the plan cannot be paid for.</p><div id="lanes"></div>
+        <details><summary>All numbers as a table</summary><div id="tbl" style="overflow-x:auto"></div></details></div>
+      <div class="panel" id="breakeven"><h3 id="betitle" style="font-size:22px;line-height:1.15;max-width:36ch">How much more must the master's pay to be worth it?</h3>
+        <p class="mut" id="besub"></p><div id="bebar"></div><p class="note" id="benote"></p></div>
+    </div>
+    <aside class="guess" aria-label="Guesses you can change"><h3>Change the guesses</h3><p class="small mut" style="margin:0">Each one has a source and a range, listed under <a href="#trust">Trust</a>.</p>
+      <div id="sliders"></div><button class="b" id="reset" style="margin-top:16px">Reset the guesses</button></aside>
+  </div>
+</section>
+
+<section id="futures">
+  <h2>Many possible futures</h2>
+  <p class="mut">Each plan lives through the same simulated economies and the same personal luck (job search, job loss, surprise bills, salary). Differences come from the choice, not the dice.</p>
+  <p style="margin-top:14px"><button class="go" id="runf">Run 300 futures</button> <span id="fstat" class="mut small"></span></p>
+  <div class="grid" id="fans" style="grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))"><div class="empty">Nothing simulated yet. Run 300 futures to see how wide the range of outcomes is for each plan.</div></div>
+  <div id="ftbl"></div>
+</section>
+
+<section id="matters">
+  <h2>Which guesses matter most?</h2>
+  <p class="mut" id="msub">Each guess is moved from its lowest to its highest plausible value, one at a time. Bars show how far the gap “master's minus working now” moves after 10 years.</p>
+  <div class="panel" style="margin-top:16px;max-width:900px"><div id="tornado"></div></div>
+</section>
+
+<section id="ask">
+  <h2>Ask the twin</h2>
+  <p class="mut">The language model never calculates. It turns your question into choices and guesses the simulator knows, then writes the answer using only numbers the simulator produced.</p>
+  <div class="ask"><input id="q" type="text" placeholder="What if I do the master's and the credit limit is 60000?" aria-label="Your question"><button class="go" id="askb">Ask</button></div>
+  <div class="sugg" id="sugg"></div>
+  <div id="ans"></div>
+</section>
+
+<section id="trust">
+  <h2>Trust: how the numbers were checked</h2>
+  <dl class="facts" id="vtiles"></dl>
+  <div id="vnotes"></div>
+  <div class="panel" style="margin-top:18px"><h3>Every guess, its range and where it comes from</h3><div id="atbl" style="max-height:460px;overflow:auto;margin-top:8px" tabindex="0"></div></div>
+</section>
+</main>
+<footer><p>Synthetic data. A tool to explore choices, not advice and not a prediction.</p><p>Based on the original AI Financial Twin concept and innovation framework conceived and developed by Stefania Stan.</p></footer>
+<div class="tip" id="tip"></div>
+<script>
+const $=id=>document.getElementById(id);
+const sectionNav=document.querySelector('header nav');
+const picker=document.createElement('label');
+picker.className='section-picker';
+picker.textContent='Go to section';
+const sections=document.createElement('select');
+for(const link of sectionNav.querySelectorAll('a')) sections.add(new Option(link.textContent,link.hash));
+function syncSection(){sections.value=location.hash||'#today'}
+sections.onchange=()=>{location.hash=sections.value;document.querySelector(sections.value)?.scrollIntoView()};
+picker.append(sections);
+sectionNav.append(picker);
+window.addEventListener('hashchange',syncSection);
+syncSection();
+const COL={baseline:'var(--s0)',work_now:'var(--s1)',master:'var(--s2)',abroad:'var(--s3)',master_parttime:'var(--s4)',ask:'var(--s2)'};
+const SHORT={baseline:'Carry on as today',work_now:'Work full-time now',master:"Full-time master's",abroad:'Move abroad (Berlin)',master_parttime:"Part-time master's + 50% job"};
+const chf=v=>v==null?'n/a':(v<0?'−':'')+'CHF '+Math.abs(Math.round(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'’');
+const kchf=v=>(v<0?'−':'')+Math.abs(Math.round(v/1000))+'k';
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mon=ym=>ym?MON[+ym.slice(5,7)-1]+' '+ym.slice(0,4):'';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function api(path,body){const r=await fetch(path,body?{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}:undefined);
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(typeof d.detail==='string'?d.detail:'The server could not answer ('+r.status+')');return d}
+const tip=$('tip');function showTip(e,html){tip.innerHTML=html;tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(e.clientX+14,innerWidth-w-8))+'px';tip.style.top=(e.clientY+14+h>innerHeight?e.clientY-h-10:e.clientY+14)+'px'}
+function hideTip(){tip.style.display='none'}
+document.addEventListener('pointerdown',hideTip);
+document.addEventListener('scroll',hideTip,true);
+function hover(el){el.querySelectorAll('[data-t]').forEach(n=>{n.addEventListener('mousemove',e=>showTip(e,n.dataset.t));n.addEventListener('click',e=>showTip(e,n.dataset.t));n.addEventListener('mouseleave',hideTip)})}
+let PID='P00001',REG={},OV={},CMP=null,TWIN=null;
+
+const themeBtn=$('theme'),setTheme=()=>{themeBtn.textContent=document.documentElement.dataset.theme==='dark'?'Light':'Dark';themeBtn.setAttribute('aria-label','Switch to '+themeBtn.textContent.toLowerCase()+' colours')};
+themeBtn.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('forkcast-theme',t)}catch(e){}setTheme()};setTheme();
+
+function niceTicks(lo,hi,n=5){const span=hi-lo||1,step0=span/n,p=Math.pow(10,Math.floor(Math.log10(step0))),f=step0/p,step=(f<1.5?1:f<3?2:f<7?5:10)*p;
+  const t=[];for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step)t.push(v);return t}
+
+let CH=0;
+// series:[{id,name,color,values,dash,cut}]  cut = first month the plan can no longer be paid for (drawn faded from there)
+function lineChart(el,series,months,opt={}){
+  const W=Math.min(opt.w||720,el.clientWidth||720),labels=opt.labels!==false&&W>=540,H=opt.h||320,m={l:50,r:labels?204:14,t:opt.marks?24:10,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b,uid='c'+(++CH);
+  let lo=Math.min(0,...series.flatMap(s=>s.values)),hi=Math.max(0,...series.flatMap(s=>s.values));
+  if(opt.band)for(const b of opt.band){lo=Math.min(lo,...b.lo);hi=Math.max(hi,...b.hi)}
+  if(opt.ylim){lo=opt.ylim[0];hi=opt.ylim[1]} const pad=(hi-lo)*.06;lo-=pad;hi+=pad;
+  const n=months.length,x=i=>m.l+iw*i/(n-1),y=v=>m.t+ih*(1-(v-lo)/(hi-lo)),pts=(v,a,b)=>v.slice(a,b+1).map((q,i)=>`${x(a+i).toFixed(1)},${y(q).toFixed(1)}`).join(' ');
+  let g='';for(const t of niceTicks(lo,hi))g+=`<line x1="${m.l}" x2="${m.l+iw}" y1="${y(t)}" y2="${y(t)}" stroke="${t===0?'var(--axis)':'var(--grid)'}" stroke-width="${t===0?1.5:1}"/><text x="${m.l-8}" y="${y(t)+4}" text-anchor="end">${kchf(t)}</text>`;
+  for(let i=0;i<n;i+=(n<=36?6:24))g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${n<=36?mon(months[i]):months[i].slice(0,4)}</text>`;
+  if(opt.band)for(const b of opt.band){const up=b.hi.map((v,i)=>`${x(i)},${y(v)}`).join(' '),dn=b.lo.map((v,i)=>`${x(i)},${y(v)}`).reverse().join(' ');g+=`<polygon points="${up} ${dn}" fill="${b.color}" opacity="${b.opacity}"/>`}
+  if(opt.negFill){const s=series[0];g+=`<clipPath id="${uid}"><rect x="${m.l}" y="${y(0)}" width="${iw}" height="${Math.max(0,m.t+ih-y(0))}"/></clipPath><polygon clip-path="url(#${uid})" points="${x(0)},${y(0)} ${pts(s.values,0,n-1)} ${x(n-1)},${y(0)}" fill="var(--crit)" opacity=".14"/>`}
+  for(const k of opt.marks||[])g+=`<line x1="${x(k.i)}" x2="${x(k.i)}" y1="${m.t-4}" y2="${m.t+ih}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 4"/><text x="${x(k.i)+(k.i>n*.6?-6:6)}" y="${m.t-8}" text-anchor="${k.i>n*.6?'end':'start'}" style="fill:var(--ink);font-weight:600">${esc(k.label)}</text>`;
+  for(const s of series){const c=s.cut!=null&&s.cut>0&&s.cut<n-1?s.cut:null,a=`fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
+    g+=`<polyline ${a} ${s.dash?'stroke-dasharray="2 6"':''} points="${pts(s.values,0,c??n-1)}"/>`;if(c!=null)g+=`<polyline ${a} stroke-dasharray="2 6" opacity=".45" points="${pts(s.values,c,n-1)}"/><text x="${x(c)}" y="${y(s.values[c])+5}" text-anchor="middle" style="fill:var(--ink);font-weight:800;font-size:15px">✕</text>`}
+  if(labels){const ends=series.map(s=>({s,y:y(s.values[n-1])})).sort((a,b)=>a.y-b.y),gap=17;
+    for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<gap)ends[i].y=ends[i-1].y+gap;
+    const over=ends[ends.length-1].y-(m.t+ih);if(over>0){ends[ends.length-1].y-=over;for(let i=ends.length-2;i>=0;i--)if(ends[i+1].y-ends[i].y<gap)ends[i].y=ends[i+1].y-gap}
+    for(const e of ends){const yv=y(e.s.values[n-1]);g+=`<path d="M${x(n-1)+5} ${yv}L${x(n-1)+12} ${e.y}" stroke="${e.s.color}" stroke-width="1.5" fill="none"/><circle cx="${x(n-1)}" cy="${yv}" r="4.5" fill="${e.s.color}" stroke="var(--card)" stroke-width="2"/><text x="${x(n-1)+16}" y="${e.y+4}" style="fill:var(--ink);font-weight:600">${esc(e.s.name)}</text>`}}
+  g+=`<line class="cx" y1="${m.t}" y2="${m.t+ih}" stroke="var(--ink)" stroke-width="1" visibility="hidden"/>`+series.map(s=>`<circle class="hd" r="4.5" fill="${s.color}" stroke="var(--card)" stroke-width="2" visibility="hidden"/>`).join('')+`<rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent"/>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.aria||'Line chart')}">${g}</svg>`;
+  const svg=el.firstChild,cx=svg.querySelector('.cx'),hd=[...svg.querySelectorAll('.hd')];
+  const inspect=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W,i=Math.max(0,Math.min(n-1,Math.round((px-m.l)/iw*(n-1))));
+    cx.setAttribute('x1',x(i));cx.setAttribute('x2',x(i));cx.setAttribute('visibility','visible');hd.forEach((d,k)=>{d.setAttribute('cx',x(i));d.setAttribute('cy',y(series[k].values[i]));d.setAttribute('visibility','visible')});
+    showTip(e,`<b>${mon(months[i])}</b><br>`+(opt.tip?opt.tip(i):series.slice().sort((a,b)=>b.values[i]-a.values[i]).map(s=>`<span class="dot" style="--c:${s.color}"></span> ${esc(s.name)}: <b>${chf(s.values[i])}</b>${s.cut!=null&&i>=s.cut?' (on paper)':''}`).join('<br>')))};
+  svg.addEventListener('mousemove',inspect);
+  svg.addEventListener('click',inspect);
+  svg.addEventListener('mouseleave',()=>{cx.setAttribute('visibility','hidden');hd.forEach(d=>d.setAttribute('visibility','hidden'));hideTip()});
+}
+const facts=rows=>rows.map(x=>`<div><dt>${x[0]}</dt><dd class="${x[3]||''}">${x[1]}</dd><small>${x[2]}</small></div>`).join('');
+
+async function loadTwin(){
+  TWIN=await api('/twin/'+PID);const t=TWIN,d=t.diagnostics,i=t.identity;
+  const inc=t.income.reduce((a,x)=>a+x.monthly_chf,0),exp=t.expenses.reduce((a,x)=>a+x.monthly_chf,0)+t.unexpected.monthly_probability*t.unexpected.mean_chf;
+  $('headline').textContent=d.sustainable?`${i.display_name} spends less than comes in each month. The question is what to do with the margin.`
+    :`${i.display_name} spends ${chf(-d.baseline_monthly_net_chf)} more than comes in every month. Something has to change.`;
+  $('sub').textContent=`${i.age} years old, ${i.employment_status.replace('_',' ')} in ${i.city} (${i.canton}). State on ${t.as_of}, built from ${d.months_observed} months of synthetic transactions.`;
+  $('tiles').innerHTML=facts([['Bank account today',chf(t.buckets.cash.value),'observed'+(d.first_negative_month?', in the red since '+mon(d.first_negative_month):''),t.buckets.cash.value<0?'neg':''],['Money in, each month',chf(inc),'average of the last 12 months'],['Money out, each month',chf(exp),'including the average surprise bill'],
+    ['Surprise bills',`${t.unexpected.n_events} in ${t.unexpected.months_observed} months`,`planned at ${(t.unexpected.monthly_probability*12).toFixed(1)} a year, about ${chf(t.unexpected.mean_chf)} each (rate from all ${t.unexpected.population_profiles} profiles)`]]);
+  const h=t.history,fn=h.findIndex(x=>x.month===d.first_negative_month);$('histsub').textContent=`From ${chf(h[0].opening_chf)} to ${chf(h[h.length-1].closing_chf)}.`;
+  lineChart($('hist'),[{id:'h',name:'Balance',color:'var(--ink)',values:h.map(x=>x.closing_chf)}],h.map(x=>x.month),{h:260,labels:false,negFill:true,marks:fn>0?[{i:fn,label:'In the red since '+mon(d.first_negative_month)}]:null,aria:'Bank balance over 24 months',tip:k=>`Balance: <b>${chf(h[k].closing_chf)}</b><br>In ${chf(h[k].income_chf)}, out ${chf(h[k].expenses_chf)}`});
+  const ex=t.expenses.slice().sort((a,b)=>b.monthly_chf-a.monthly_chf).slice(0,8),mx=ex[0].monthly_chf,rh=30,L=132,BW=170;
+  $('spend').innerHTML=`<svg viewBox="0 0 360 ${ex.length*rh+4}" role="img" aria-label="Monthly spending by category">`+ex.map((x,k)=>{const w=Math.max(6,BW*x.monthly_chf/mx);return `<g data-t="<b>${esc(x.category.replace(/_/g,' '))}</b><br>${chf(x.monthly_chf)} a month<br>${x.essential?'essential':'not essential'}, ${esc(x.kind)}"><rect x="0" y="${k*rh}" width="360" height="${rh}" fill="transparent"/><text x="${L-10}" y="${k*rh+19}" text-anchor="end" style="fill:var(--ink)">${esc(x.category.replace(/_/g,' '))}</text><path d="M${L} ${k*rh+7}h${w-4}a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-${w-4}z" fill="${x.essential?'var(--violet)':'var(--s0)'}"/><text x="${L+w+8}" y="${k*rh+19}" style="fill:var(--ink);font-weight:600">${Math.round(x.monthly_chf)}</text></g>`}).join('')+`</svg><div class="legend"><span><i class="dot" style="--c:var(--violet)"></i>essential</span><span><i class="dot" style="--c:var(--s0)"></i>not essential</span></div>`;
+  hover($('spend'));
+}
+
+const SL=[['master_premium',"Master's salary advantage",v=>Math.round(v*100)+'%',.01],['salary_master_gross',"Salary after the master's (gross a year)",v=>chf(v),500],['tuition_semester','Tuition per semester',v=>chf(v),10],
+  ['credit_cap_chf','Credit limit',v=>chf(v),1000],['loan_spread_annual','Loan rate above the short rate',v=>(v*100).toFixed(1)+'%',.0025],['inflation_annual','Inflation',v=>(v*100).toFixed(1)+'%',.0025],['salary_master_growth_real','Career growth (real, a year)',v=>(v*100).toFixed(1)+'%',.0025]];
+// plain names for the guesses shown in "What matters"; anything not listed falls back to its key
+const GUESS={...Object.fromEntries(SL.map(s=>[s[0],s[1]])),salary_master_growth_real:"Career growth with the master's",salary_entry_growth_real:"Career growth without the master's",master_duration_months:"Length of the master's",
+  work_extra_costs_monthly:'Extra costs of working full-time',stress_discretionary_cut:'Spending cut while in debt',study_material_semester:'Study material per semester',short_rate_annual:'Short-term interest rate'};
+function buildSliders(){$('sliders').innerHTML=SL.map(([k,lab,f,st])=>{const a=REG[k];return `<label id="l_${k}"><span>${lab}</span><b id="v_${k}">${f(a.value)}</b><input type="range" id="s_${k}" min="${a.min}" max="${a.max}" step="${st}" value="${a.value}"></label>`}).join('');
+  let to;SL.forEach(([k,lab,f])=>$('s_'+k).addEventListener('input',e=>{const v=+e.target.value,same=Math.abs(v-REG[k].value)<1e-9;$('v_'+k).textContent=f(v);$('l_'+k).classList.toggle('moved',!same);if(same)delete OV[k];else OV[k]=v;
+    if(k==='salary_master_growth_real'){if(same)delete OV.salary_entry_growth_real;else OV.salary_entry_growth_real=v}clearTimeout(to);to=setTimeout(()=>{compare();breakeven()},120)}))}
+$('reset').onclick=()=>{OV={};buildSliders();compare();breakeven()};
+
+async function compare(){
+  CMP=await api('/compare',{profile_id:PID,assumptions:OV});const P=CMP.plans,months=P[0].series.month,nm=p=>SHORT[p.plan_id]||p.plan_name;
+  const R=P.slice().sort((a,b)=>(b.sustainable-a.sustainable)||(b.kpis.closing_net_worth-a.kpis.closing_net_worth)),vals=R.map(p=>p.kpis.closing_net_worth),lo=Math.min(0,...vals),hi=Math.max(0,...vals),pc=v=>(v-lo)/((hi-lo)||1)*100,z=pc(0);
+  $('cards').innerHTML=R.map(p=>{const k=p.kpis,df=k.debt_free_month_index,v=k.closing_net_worth,c=COL[p.plan_id];
+    const st=!p.sustainable?`<b class="ic-bad" aria-hidden="true">✕</b><span>Cannot be paid for from ${mon(p.unsustainable_from)}. This figure is only on paper.</span>`:k.max_debt>0?`<b aria-hidden="true">◐</b><span>In debt until ${df==null?'the end':mon(months[df])}, at most ${chf(k.max_debt)}</span>`:`<b class="ic-good" aria-hidden="true">✓</b><span>Never in debt</span>`;
+    return `<div class="nm"><i class="dot" style="--c:${c}"></i>${esc(nm(p))}</div><div class="trk"><i style="left:${Math.min(z,pc(v))}%;width:${Math.max(.6,Math.abs(pc(v)-z))}%;background:${p.sustainable?c:`repeating-linear-gradient(135deg,${c} 0 4px,transparent 4px 8px)`}"></i><u style="left:${z}%"></u></div><div class="val"${p.sustainable?'':' style="color:var(--mut)"'}>${chf(v)}</div><div class="st">${st}</div>`}).join('');
+  const ser=P.map(p=>({id:p.plan_id,name:nm(p),color:COL[p.plan_id],values:p.series.net_worth,cut:p.sustainable?null:months.indexOf(p.unsustainable_from)}));
+  $('legend').innerHTML=ser.map(s=>`<span><i class="dot" style="--c:${s.color}"></i>${esc(s.name)}</span>`).join('')+`<span>✕ then dotted: can no longer be paid for</span>`;
+  lineChart($('chart'),ser,months,{aria:'Net worth by plan over ten years'});
+  const W=720,rh=24,l=200,iw=W-l-10,n=months.length;
+  $('lanes').innerHTML=`<svg viewBox="0 0 ${W} ${P.length*rh+20}" role="img" aria-label="Months in debt by plan">`+P.map((p,r)=>{let s=`<text x="${l-12}" y="${r*rh+16}" text-anchor="end" style="fill:var(--ink)">${esc(nm(p))}</text><rect x="${l}" y="${r*rh+10}" width="${iw}" height="4" rx="2" fill="var(--grid)"/>`;
+      let a=-1;const c=p.series.critical;for(let i=0;i<=n;i++){if(i<n&&c[i]){if(a<0)a=i}else if(a>=0){s+=`<rect data-t="<b>${esc(nm(p))}</b><br>In debt ${mon(months[a])} to ${mon(months[i-1])} (${i-a} months)" x="${l+iw*a/n}" y="${r*rh+7}" width="${Math.max(3,iw*(i-a)/n-2)}" height="10" rx="4" fill="var(--crit)"/>`;a=-1}}
+      if(!p.sustainable){const i=months.indexOf(p.unsustainable_from),X=l+iw*i/n;s+=`<circle cx="${X}" cy="${r*rh+12}" r="9" fill="var(--card)"/><text x="${X}" y="${r*rh+17}" text-anchor="middle" style="fill:var(--ink);font-weight:800;font-size:15px">✕</text>`}return s}).join('')
+    +[0,24,48,72,96].map(i=>`<text x="${l+iw*i/n}" y="${P.length*rh+16}">${months[i].slice(0,4)}</text>`).join('')+`</svg>`;
+  hover($('lanes'));
+  $('tbl').innerHTML=`<table><tr><th>Plan</th><th class="r">Net worth, year 10</th><th class="r">Lowest liquid wealth</th><th class="r">Highest debt</th><th class="r">Interest paid</th><th>Debt-free</th><th>Goals reached in time</th><th class="r">Checks passed</th></tr>`+P.map(p=>{const k=p.kpis;return `<tr><td><i class="dot" style="--c:${COL[p.plan_id]}"></i> ${esc(nm(p))}</td><td class="r">${chf(k.closing_net_worth)}</td><td class="r">${chf(k.min_liquid_wealth)}</td><td class="r">${chf(k.max_debt)}</td><td class="r">${chf(k.total_interest_paid)}</td><td>${k.debt_free_month_index==null?'never':mon(months[k.debt_free_month_index])}</td><td>${p.goal_status.filter(g=>g.reached_in_time).map(g=>esc(g.name)).join(', ')||'none'}</td><td class="r">${p.checks.n_checks-p.checks.n_failed}/${p.checks.n_checks}</td></tr>`}).join('')+`</table>`;
+}
+
+async function breakeven(){
+  const b=await api('/sensitivity',{profile_id:PID,decisions:['master'],compare_to:['work_now']});
+  const be=await api('/solve_breakeven?profile_id='+PID,{assumptions:OV}).catch(()=>null);
+  const cur=OV.master_premium??REG.master_premium.value,x=be&&be.breakeven_premium,sal=OV.salary_master_gross??REG.salary_master_gross.value;
+  // one scale, 0% to 40%: who ends ahead on each side of the break-even, and where today's guess sits
+  {const W=720,l=14,iw=W-2*l,X=v=>l+iw*Math.min(.4,Math.max(0,v))/.4,bx=x==null?X(.4):X(x),cxp=X(cur);let s='';
+    if(bx-l>3)s+=`<path d="M${l+4} 40h${bx-l-5}v28h-${bx-l-5}a4 4 0 0 1-4-4v-20a4 4 0 0 1 4-4z" fill="var(--s1)"/>`;if(bx-l>190)s+=`<text x="${l+12}" y="59" style="fill:#fff;font-weight:600">Working now ends ahead</text>`;
+    if(x!=null){const w=l+iw-bx-1;if(w>3)s+=`<path d="M${bx+1} 40h${w-4}a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4h-${w-4}z" fill="var(--s2)"/>`;if(w>190)s+=`<text x="${l+iw-12}" y="59" text-anchor="end" style="fill:#fff;font-weight:600">The master's ends ahead</text>`;
+      s+=`<line x1="${bx}" x2="${bx}" y1="34" y2="74" stroke="var(--ink)" stroke-width="3"/><text x="${bx}" y="92" text-anchor="${x>.33?'end':x<.07?'start':'middle'}" style="fill:var(--ink);font-weight:800">break-even ${Math.round(x*100)}%</text>`}
+    s+=`<circle cx="${cxp}" cy="54" r="11" fill="var(--coin)" stroke="var(--ink)" stroke-width="3"/><text x="${cxp}" y="26" text-anchor="${cur>.33?'end':cur<.07?'start':'middle'}" style="fill:var(--ink);font-weight:600">today's guess ${Math.round(cur*100)}%</text>`;
+    s+=[0,.1,.2,.3,.4].filter(t=>x==null||Math.abs(t-x)>.035).map(t=>`<text x="${X(t)}" y="92" text-anchor="${t===0?'start':t===.4?'end':'middle'}">${t*100}%</text>`).join('');
+    $('bebar').innerHTML=`<svg viewBox="0 0 ${W} 100" role="img" aria-label="Salary advantage of the master's from 0 to 40 percent, with the break-even point and today's guess">${s}</svg><p class="small mut" style="margin:4px 0 0">Scale: how much more the master's pays than starting work now.</p>`}
+  if(x==null){$('betitle').textContent="No break-even between 0% and 40% with these guesses";$('besub').textContent="Working now ends ahead after 10 years across the whole range.";$('benote').textContent='Ten years also understates education: a career lasts forty.'}
+  else{$('betitle').textContent=`The master's pays off only if it raises the salary by at least ${Math.round(x*100)}%`;
+    $('besub').textContent=`That is about ${chf(sal*x)} more gross a year than starting work now, over a 10-year horizon.`;
+    $('benote').innerHTML=`Today's guess (${Math.round(cur*100)}%) is a <b>team assumption</b>: official statistics give the salary with a master's (CHF 80’900, FSO 2022 cohort) but not the one without. With this guess ${cur>=x?"the master's ends ahead":"working now ends ahead"}. Ten years also understates education: a career lasts forty.`}
+  const it=b.items,mx=Math.max(...it.flatMap(i=>[Math.abs(i.at_min-b.base),Math.abs(i.at_max-b.base)]))||1,W=720,l=262,iw=W-l-64,c=l+iw/2,rh=30,T=20;
+  $('tornado').innerHTML=`<svg viewBox="0 0 ${W} ${it.length*rh+T+26}" role="img" aria-label="How much each guess moves the gap between the master's and working now">`+
+    `<text x="${c-10}" y="12" text-anchor="end">master's falls further behind</text><text x="${c+10}" y="12">master's gains</text><line x1="${c}" x2="${c}" y1="2" y2="${T+it.length*rh}" stroke="var(--axis)" stroke-width="1.5"/>`+
+    it.map((i,r)=>{const a=(i.at_min-b.base)/mx*iw/2,z=(i.at_max-b.base)/mx*iw/2,Y=T+r*rh,bar=(v,col)=>Math.abs(v)<1.5?'':`<rect x="${c+(v<0?v:1)}" y="${Y+7}" width="${Math.abs(v)-1}" height="16" rx="4" fill="${col}"/>`;
+      return `<g data-t="<b>${esc(GUESS[i.key]||i.key)}</b><br>at its lowest (${i.min}): gap ${chf(i.at_min)}<br>at its highest (${i.max}): gap ${chf(i.at_max)}${i.flips_sign?'<br><b>Changes which plan ends ahead</b>':''}"><rect x="0" y="${Y}" width="${W}" height="${rh}" fill="transparent"/><text x="${l-14}" y="${Y+20}" text-anchor="end" style="fill:var(--ink);${i.flips_sign?'font-weight:800':''}">${i.flips_sign?'⇄ ':''}${esc(GUESS[i.key]||i.key.replace(/_/g,' '))}</text>${bar(a,'var(--s0)')}${bar(z,'var(--violet)')}<text x="${W-58}" y="${Y+20}" style="fill:var(--ink);font-weight:600">±${kchf(i.swing/2)}</text></g>`}).join('')+
+    `<text x="${c}" y="${T+it.length*rh+18}" text-anchor="middle">with today's guesses the gap is ${chf(b.base)}</text></svg><div class="legend"><span><i class="dot" style="--c:var(--s0)"></i>guess at its lowest</span><span><i class="dot" style="--c:var(--violet)"></i>guess at its highest</span><span>⇄ can change which plan ends ahead</span></div>`;
+  hover($('tornado'));
+}
+
+$('runf').onclick=async()=>{const b=$('runf');b.disabled=true;$('fstat').textContent='Simulating 300 futures for every plan';const t0=performance.now();
+  try{const f=await api('/futures',{profile_id:PID,n:300,assumptions:OV});const ids=Object.keys(f.plans).filter(k=>k!=='baseline');
+    const lo=Math.min(0,...ids.map(k=>Math.min(...f.plans[k].fan.p5))),hi=Math.max(...ids.map(k=>Math.max(...f.plans[k].fan.p95)));
+    const months=CMP.plans[0].series.month;$('fans').innerHTML=ids.map(k=>`<div class="panel"><h3><i class="dot" style="--c:${COL[k]}"></i> ${esc(SHORT[k]||f.plans[k].name)}</h3><div id="fan_${k}"></div><p class="small mut" style="margin:6px 0 0">Middle future: <b style="color:var(--ink)">${chf(f.plans[k].final_p50)}</b><br>9 in 10 futures: ${chf(f.plans[k].final_p5)} to ${chf(f.plans[k].final_p95)}</p></div>`).join('');
+    ids.forEach(k=>{const F=f.plans[k].fan;lineChart($('fan_'+k),[{id:k,name:'Median',color:COL[k],values:F.p50}],months,{w:480,h:240,labels:false,ylim:[lo,hi],aria:'Range of futures for '+(SHORT[k]||k),
+      band:[{lo:F.p5,hi:F.p95,color:COL[k],opacity:.18},{lo:F.p25,hi:F.p75,color:COL[k],opacity:.28}],tip:i=>`Middle: <b>${chf(F.p50[i])}</b><br>Half of futures: ${chf(F.p25[i])} to ${chf(F.p75[i])}<br>9 in 10: ${chf(F.p5[i])} to ${chf(F.p95[i])}`})});
+    const goals=Object.keys(f.plans[ids[0]].prob_goal);
+    $('ftbl').innerHTML=`<div class="panel" style="margin-top:16px;overflow-x:auto"><p class="small mut">Line: the middle future. Dark band: half of the futures. Light band: 9 in 10. All four charts share one scale.</p><table><tr><th>Plan</th><th class="r">Ends ahead of all others</th><th class="r">Credit limit reached</th>${goals.map(g=>`<th class="r">“${esc(g)}” in time</th>`).join('')}<th class="r">Months without a job (average)</th></tr>`+
+      ids.map(k=>`<tr><td><i class="dot" style="--c:${COL[k]}"></i> ${esc(SHORT[k]||k)}</td><td class="r">${Math.round(f.prob_best[k]*100)}%</td><td class="r">${Math.round(f.plans[k].prob_unsustainable*100)}%</td>${goals.map(g=>`<td class="r">${Math.round(f.plans[k].prob_goal[g]*100)}%</td>`).join('')}<td class="r">${f.plans[k].mean_months_without_job.toFixed(1)}</td></tr>`).join('')+`</table><p class="note">“Ends ahead” depends on the master's salary advantage, which is itself uncertain here (drawn in every future around today's guess). Read it together with the break-even above, not as a verdict.</p></div>`;
+    $('fstat').textContent=`${f.n_worlds} futures in ${((performance.now()-t0)/1000).toFixed(1)} s. Consistency checks failed: ${f.checks_failed}.`}
+  catch(e){$('fstat').innerHTML=`<span class="err">The futures could not be simulated: ${esc(e.message)}</span>`} b.disabled=false};
+
+const SUGG=["What if I do the master's and the credit limit is 60000?","Can I build my emergency fund if I start working now?","What if I move to Berlin and rent is 1200 euros?","What if I start working in one year?","What if I buy a house in Zurich?"];
+$('sugg').innerHTML=SUGG.map(s=>`<button>${esc(s)}</button>`).join('');$('sugg').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('q').value=b.textContent;ask()});
+$('askb').onclick=ask;$('q').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+async function ask(){const q=$('q').value.trim();if(q.length<3)return;$('askb').disabled=true;$('ans').innerHTML='<p class="mut">Translating the question, running the simulator, writing the answer</p>';
+  try{const d=await api('/ai/ask',{profile_id:PID,question:q});let h=`<div class="panel" style="margin-top:10px"><p class="small mut">Understood as: ${esc(d.understood_as)}</p>`;
+    if(!d.answer)h+=`<p class="answer"><b>The twin cannot represent this.</b> ${esc(d.not_supported)}</p>`;
+    else{if(d.actions.length)h+=`<p class="small mut" style="margin-bottom:4px">What the twin will simulate:</p><ul class="small" style="margin:0 0 12px;padding-left:18px">${d.actions.map(a=>`<li>${esc(a.text)} <span class="badge ${a.source==='estimate'?'team_assumption':''}">${esc(a.source_label)}</span></li>`).join('')}</ul>`;h+=`<p class="answer">${esc(d.answer.text)}</p>`;if(d.not_supported)h+=`<p class="note">Not represented: ${esc(d.not_supported)}</p>`;
+      if(d.warnings.length)h+=`<p class="note">${d.warnings.map(esc).join('<br>')}</p>`;
+      const used=new Set(d.answer.facts_used);h+=`<details><summary>Show how this was calculated</summary><p class="small mut">Guesses changed: ${Object.entries(d.assumptions).map(([k,v])=>esc(k)+' = '+v).join(', ')||'none'}</p><p class="small mut">What the model wrote (codes only, no numbers): ${esc(d.answer.template)}</p><table><tr><th>Code</th><th>Fact from the simulator</th><th class="r">Value</th></tr>${d.facts.filter(f=>used.has(f.id)).map(f=>`<tr><td>${f.id}</td><td>${esc(f.label)}</td><td class="r">${esc(f.value)}</td></tr>`).join('')}</table></details>`}
+    $('ans').innerHTML=h+'</div>'}catch(e){$('ans').innerHTML=`<p class="err">The twin could not answer: ${esc(e.message)}</p>`} $('askb').disabled=false}
+
+async function trust(){
+  const a=Object.values(REG);const B={official:'official source',public_data:'public data',team_assumption:'team assumption'};
+  $('atbl').innerHTML=`<table><tr><th>Guess</th><th class="r">Value</th><th class="r">Range</th><th>Kind</th><th>Source and note</th></tr>`+a.map(x=>`<tr><td>${esc(GUESS[x.key]||x.key)}${GUESS[x.key]?`<br><span class="small mut">${esc(x.key)}</span>`:''}</td><td class="r">${x.value}</td><td class="r">${x.min??''} to ${x.max??''}</td><td><span class="badge ${x.source_type}">${B[x.source_type]||esc(x.source_type)}</span></td><td class="small">${esc([x.note,x.source].filter(Boolean).join('. '))}</td></tr>`).join('')+`</table>`;
+  $('vtiles').innerHTML='<div><dt>Running the checks</dt><dd>…</dd><small>about 7 seconds</small></div>';
+  try{const v=await api('/validation'),r=v.reconciliation,b=v.backtest;
+  $('vtiles').innerHTML=facts([['Profiles that match the bank balances',`${r.reconciled} of ${r.profiles}`,`${r.profile_months_checked.toLocaleString('en')} months, largest gap CHF ${r.max_abs_diff_chf.toFixed(2)}`],
+    ['Back-test: 2025 predicts the end of 2026',`${chf(b.median_abs_error_chf)}`,`typical error, against ${chf(b.naive_median_abs_error_chf)} for “nothing changes”`],
+    ['Error as a share of a year of spending',`${(b.median_error_as_share_of_spending*100).toFixed(1)}%`,`direction right in ${Math.round(b.direction_correct*100)}% of ${b.profiles} profiles`],
+    ['Consistency checks every month',`${v.engine_checks.length}`,'cash identity, net-worth identity, no negatives, finite, credit limit']]);
+  $('vnotes').innerHTML=`<p class="note">The back-test checks the rhythm of income and spending, not future decisions or simulated economies. The macro model is not more accurate than naive benchmarks at 1 to 2 years; it is used for coherence between variables, with declared long-run anchors.</p>`}
+  catch(e){$('vtiles').innerHTML=`<div><dt class="err">The checks could not run: ${esc(e.message)}</dt></div>`}
+}
+async function init(){
+  try{PID=$('pid').value.trim()||'P00001';OV={};REG=Object.fromEntries((await api('/assumptions')).map(a=>[a.key,a]));buildSliders();await loadTwin();await compare();await breakeven();trust();if(location.search.includes('demo')){$('runf').click();$('q').value=SUGG[0];ask()}}
+  catch(e){$('headline').textContent='Could not load this profile';$('sub').textContent=e.message+'. Check the profile id (for example P00001) and load it again.'}}
+$('load').onclick=init;$('pid').addEventListener('keydown',e=>{if(e.key==='Enter')init()});init();
+</script>
+</body>
+</html>

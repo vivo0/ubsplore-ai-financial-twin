@@ -1,0 +1,616 @@
+{
+  "theme": "ubs-black-white-red",
+  "tile_size_1x": [
+    64,
+    48
+  ],
+  "tile_size_2x": [
+    128,
+    96
+  ],
+  "prop_size_1x": [
+    64,
+    80
+  ],
+  "prop_size_2x": [
+    128,
+    160
+  ],
+  "tiles": {
+    "grass_0": {
+      "category": "ground",
+      "1x": "1x/grass_0.png",
+      "2x": "2x/grass_0.png"
+    },
+    "grass_1": {
+      "category": "ground",
+      "1x": "1x/grass_1.png",
+      "2x": "2x/grass_1.png"
+    },
+    "grass_2": {
+      "category": "ground",
+      "1x": "1x/grass_2.png",
+      "2x": "2x/grass_2.png"
+    },
+    "grass_3": {
+      "category": "ground",
+      "1x": "1x/grass_3.png",
+      "2x": "2x/grass_3.png"
+    },
+    "grass_4": {
+      "category": "ground",
+      "1x": "1x/grass_4.png",
+      "2x": "2x/grass_4.png"
+    },
+    "grass_5": {
+      "category": "ground",
+      "1x": "1x/grass_5.png",
+      "2x": "2x/grass_5.png"
+    },
+    "pond_0": {
+      "category": "water",
+      "1x": "1x/pond_0.png",
+      "2x": "2x/pond_0.png"
+    },
+    "road_mud_cap_NE": {
+      "category": "road_mud",
+      "1x": "1x/road_mud_cap_NE.png",
+      "2x": "2x/road_mud_cap_NE.png"
+    },
+    "road_mud_cap_SE": {
+      "category": "road_mud",
+      "1x": "1x/road_mud_cap_SE.png",
+      "2x": "2x/road_mud_cap_SE.png"
+    },
+    "road_mud_cap_SW": {
+      "category": "road_mud",
+      "1x": "1x/road_mud_cap_SW.png",
+      "2x": "2x/road_mud_cap_SW.png"
+    },
+    "road_mud_cap_NW": {
+      "category": "road_mud",
+      "1x": "1x/road_mud_cap_NW.png",
+      "2x": "2x/road_mud_cap_NW.png"
+    },
+    "road_mud_NE_SW": {
+      "category": "road_mud",
+      "1x": "1x/road_mud_NE_SW.png",
+      "2x": "2x/road_mud_NE_SW.png"
+    },
+    "road_mud_NW_SE": {
+      "category": "road_mud",
+      "1x": "1x/road_mud_NW_SE.png",
+      "2x": "2x/road_mud_NW_SE.png"
+    },
+    "road_mud_corner_NE_SE": {
+      "category": "road_mud",
+      "1x": "1x/road_mud_corner_NE_SE.png",
+      "2x": "2x/road_mud_corner_NE_SE.png"
+    },
+    "road_mud_corner_SE_SW": {
+      "category": "road_mud",
+      "1x": "1x/road_mud_corner_SE_SW.png",
+      "2x": "2x/road_mud_corner_SE_SW.png"
+    },
+    "road_mud_corner_SW_NW": {
+      "category": "road_mud",
+      "1x": "1x/road_mud_corner_SW_NW.png",
+      "2x": "2x/road_mud_corner_SW_NW.png"
+    },
+    "road_mud_corner_NW_NE": {
+      "category": "road_mud",
+      "1x": "1x/road_mud_corner_NW_NE.png",
+      "2x": "2x/road_mud_corner_NW_NE.png"
+    },
+    "road_mud_T_noNW": {
+      "category": "road_mud",
+      "1x": "1x/road_mud_T_noNW.png",
+      "2x": "2x/road_mud_T_noNW.png"
+    },
+    "road_mud_T_noNE": {
+      "category": "road_mud",
+      "1x": "1x/road_mud_T_noNE.png",
+      "2x": "2x/road_mud_T_noNE.png"
+    },
+    "road_mud_T_noSE": {
+      "category": "road_mud",
+      "1x": "1x/road_mud_T_noSE.png",
+      "2x": "2x/road_mud_T_noSE.png"
+    },
+    "road_mud_T_noSW": {
+      "category": "road_mud",
+      "1x": "1x/road_mud_T_noSW.png",
+      "2x": "2x/road_mud_T_noSW.png"
+    },
+    "road_mud_cross": {
+      "category": "road_mud",
+      "1x": "1x/road_mud_cross.png",
+      "2x": "2x/road_mud_cross.png"
+    },
+    "path_cap_NE": {
+      "category": "road_dirt",
+      "1x": "1x/path_cap_NE.png",
+      "2x": "2x/path_cap_NE.png"
+    },
+    "path_cap_SE": {
+      "category": "road_dirt",
+      "1x": "1x/path_cap_SE.png",
+      "2x": "2x/path_cap_SE.png"
+    },
+    "path_cap_SW": {
+      "category": "road_dirt",
+      "1x": "1x/path_cap_SW.png",
+      "2x": "2x/path_cap_SW.png"
+    },
+    "path_cap_NW": {
+      "category": "road_dirt",
+      "1x": "1x/path_cap_NW.png",
+      "2x": "2x/path_cap_NW.png"
+    },
+    "path_NE_SW": {
+      "category": "road_dirt",
+      "1x": "1x/path_NE_SW.png",
+      "2x": "2x/path_NE_SW.png"
+    },
+    "path_NW_SE": {
+      "category": "road_dirt",
+      "1x": "1x/path_NW_SE.png",
+      "2x": "2x/path_NW_SE.png"
+    },
+    "path_corner_NE_SE": {
+      "category": "road_dirt",
+      "1x": "1x/path_corner_NE_SE.png",
+      "2x": "2x/path_corner_NE_SE.png"
+    },
+    "path_corner_SE_SW": {
+      "category": "road_dirt",
+      "1x": "1x/path_corner_SE_SW.png",
+      "2x": "2x/path_corner_SE_SW.png"
+    },
+    "path_corner_SW_NW": {
+      "category": "road_dirt",
+      "1x": "1x/path_corner_SW_NW.png",
+      "2x": "2x/path_corner_SW_NW.png"
+    },
+    "path_corner_NW_NE": {
+      "category": "road_dirt",
+      "1x": "1x/path_corner_NW_NE.png",
+      "2x": "2x/path_corner_NW_NE.png"
+    },
+    "path_T_noNW": {
+      "category": "road_dirt",
+      "1x": "1x/path_T_noNW.png",
+      "2x": "2x/path_T_noNW.png"
+    },
+    "path_T_noNE": {
+      "category": "road_dirt",
+      "1x": "1x/path_T_noNE.png",
+      "2x": "2x/path_T_noNE.png"
+    },
+    "path_T_noSE": {
+      "category": "road_dirt",
+      "1x": "1x/path_T_noSE.png",
+      "2x": "2x/path_T_noSE.png"
+    },
+    "path_T_noSW": {
+      "category": "road_dirt",
+      "1x": "1x/path_T_noSW.png",
+      "2x": "2x/path_T_noSW.png"
+    },
+    "path_cross": {
+      "category": "road_dirt",
+      "1x": "1x/path_cross.png",
+      "2x": "2x/path_cross.png"
+    },
+    "road_cobble_cap_NE": {
+      "category": "road_cobble",
+      "1x": "1x/road_cobble_cap_NE.png",
+      "2x": "2x/road_cobble_cap_NE.png"
+    },
+    "road_cobble_cap_SE": {
+      "category": "road_cobble",
+      "1x": "1x/road_cobble_cap_SE.png",
+      "2x": "2x/road_cobble_cap_SE.png"
+    },
+    "road_cobble_cap_SW": {
+      "category": "road_cobble",
+      "1x": "1x/road_cobble_cap_SW.png",
+      "2x": "2x/road_cobble_cap_SW.png"
+    },
+    "road_cobble_cap_NW": {
+      "category": "road_cobble",
+      "1x": "1x/road_cobble_cap_NW.png",
+      "2x": "2x/road_cobble_cap_NW.png"
+    },
+    "road_cobble_NE_SW": {
+      "category": "road_cobble",
+      "1x": "1x/road_cobble_NE_SW.png",
+      "2x": "2x/road_cobble_NE_SW.png"
+    },
+    "road_cobble_NW_SE": {
+      "category": "road_cobble",
+      "1x": "1x/road_cobble_NW_SE.png",
+      "2x": "2x/road_cobble_NW_SE.png"
+    },
+    "road_cobble_corner_NE_SE": {
+      "category": "road_cobble",
+      "1x": "1x/road_cobble_corner_NE_SE.png",
+      "2x": "2x/road_cobble_corner_NE_SE.png"
+    },
+    "road_cobble_corner_SE_SW": {
+      "category": "road_cobble",
+      "1x": "1x/road_cobble_corner_SE_SW.png",
+      "2x": "2x/road_cobble_corner_SE_SW.png"
+    },
+    "road_cobble_corner_SW_NW": {
+      "category": "road_cobble",
+      "1x": "1x/road_cobble_corner_SW_NW.png",
+      "2x": "2x/road_cobble_corner_SW_NW.png"
+    },
+    "road_cobble_corner_NW_NE": {
+      "category": "road_cobble",
+      "1x": "1x/road_cobble_corner_NW_NE.png",
+      "2x": "2x/road_cobble_corner_NW_NE.png"
+    },
+    "road_cobble_T_noNW": {
+      "category": "road_cobble",
+      "1x": "1x/road_cobble_T_noNW.png",
+      "2x": "2x/road_cobble_T_noNW.png"
+    },
+    "road_cobble_T_noNE": {
+      "category": "road_cobble",
+      "1x": "1x/road_cobble_T_noNE.png",
+      "2x": "2x/road_cobble_T_noNE.png"
+    },
+    "road_cobble_T_noSE": {
+      "category": "road_cobble",
+      "1x": "1x/road_cobble_T_noSE.png",
+      "2x": "2x/road_cobble_T_noSE.png"
+    },
+    "road_cobble_T_noSW": {
+      "category": "road_cobble",
+      "1x": "1x/road_cobble_T_noSW.png",
+      "2x": "2x/road_cobble_T_noSW.png"
+    },
+    "road_cobble_cross": {
+      "category": "road_cobble",
+      "1x": "1x/road_cobble_cross.png",
+      "2x": "2x/road_cobble_cross.png"
+    },
+    "road_marble_cap_NE": {
+      "category": "road_marble",
+      "1x": "1x/road_marble_cap_NE.png",
+      "2x": "2x/road_marble_cap_NE.png"
+    },
+    "road_marble_cap_SE": {
+      "category": "road_marble",
+      "1x": "1x/road_marble_cap_SE.png",
+      "2x": "2x/road_marble_cap_SE.png"
+    },
+    "road_marble_cap_SW": {
+      "category": "road_marble",
+      "1x": "1x/road_marble_cap_SW.png",
+      "2x": "2x/road_marble_cap_SW.png"
+    },
+    "road_marble_cap_NW": {
+      "category": "road_marble",
+      "1x": "1x/road_marble_cap_NW.png",
+      "2x": "2x/road_marble_cap_NW.png"
+    },
+    "road_marble_NE_SW": {
+      "category": "road_marble",
+      "1x": "1x/road_marble_NE_SW.png",
+      "2x": "2x/road_marble_NE_SW.png"
+    },
+    "road_marble_NW_SE": {
+      "category": "road_marble",
+      "1x": "1x/road_marble_NW_SE.png",
+      "2x": "2x/road_marble_NW_SE.png"
+    },
+    "road_marble_corner_NE_SE": {
+      "category": "road_marble",
+      "1x": "1x/road_marble_corner_NE_SE.png",
+      "2x": "2x/road_marble_corner_NE_SE.png"
+    },
+    "road_marble_corner_SE_SW": {
+      "category": "road_marble",
+      "1x": "1x/road_marble_corner_SE_SW.png",
+      "2x": "2x/road_marble_corner_SE_SW.png"
+    },
+    "road_marble_corner_SW_NW": {
+      "category": "road_marble",
+      "1x": "1x/road_marble_corner_SW_NW.png",
+      "2x": "2x/road_marble_corner_SW_NW.png"
+    },
+    "road_marble_corner_NW_NE": {
+      "category": "road_marble",
+      "1x": "1x/road_marble_corner_NW_NE.png",
+      "2x": "2x/road_marble_corner_NW_NE.png"
+    },
+    "road_marble_T_noNW": {
+      "category": "road_marble",
+      "1x": "1x/road_marble_T_noNW.png",
+      "2x": "2x/road_marble_T_noNW.png"
+    },
+    "road_marble_T_noNE": {
+      "category": "road_marble",
+      "1x": "1x/road_marble_T_noNE.png",
+      "2x": "2x/road_marble_T_noNE.png"
+    },
+    "road_marble_T_noSE": {
+      "category": "road_marble",
+      "1x": "1x/road_marble_T_noSE.png",
+      "2x": "2x/road_marble_T_noSE.png"
+    },
+    "road_marble_T_noSW": {
+      "category": "road_marble",
+      "1x": "1x/road_marble_T_noSW.png",
+      "2x": "2x/road_marble_T_noSW.png"
+    },
+    "road_marble_cross": {
+      "category": "road_marble",
+      "1x": "1x/road_marble_cross.png",
+      "2x": "2x/road_marble_cross.png"
+    },
+    "road_gold_cap_NE": {
+      "category": "road_gold",
+      "1x": "1x/road_gold_cap_NE.png",
+      "2x": "2x/road_gold_cap_NE.png"
+    },
+    "road_gold_cap_SE": {
+      "category": "road_gold",
+      "1x": "1x/road_gold_cap_SE.png",
+      "2x": "2x/road_gold_cap_SE.png"
+    },
+    "road_gold_cap_SW": {
+      "category": "road_gold",
+      "1x": "1x/road_gold_cap_SW.png",
+      "2x": "2x/road_gold_cap_SW.png"
+    },
+    "road_gold_cap_NW": {
+      "category": "road_gold",
+      "1x": "1x/road_gold_cap_NW.png",
+      "2x": "2x/road_gold_cap_NW.png"
+    },
+    "road_gold_NE_SW": {
+      "category": "road_gold",
+      "1x": "1x/road_gold_NE_SW.png",
+      "2x": "2x/road_gold_NE_SW.png"
+    },
+    "road_gold_NW_SE": {
+      "category": "road_gold",
+      "1x": "1x/road_gold_NW_SE.png",
+      "2x": "2x/road_gold_NW_SE.png"
+    },
+    "road_gold_corner_NE_SE": {
+      "category": "road_gold",
+      "1x": "1x/road_gold_corner_NE_SE.png",
+      "2x": "2x/road_gold_corner_NE_SE.png"
+    },
+    "road_gold_corner_SE_SW": {
+      "category": "road_gold",
+      "1x": "1x/road_gold_corner_SE_SW.png",
+      "2x": "2x/road_gold_corner_SE_SW.png"
+    },
+    "road_gold_corner_SW_NW": {
+      "category": "road_gold",
+      "1x": "1x/road_gold_corner_SW_NW.png",
+      "2x": "2x/road_gold_corner_SW_NW.png"
+    },
+    "road_gold_corner_NW_NE": {
+      "category": "road_gold",
+      "1x": "1x/road_gold_corner_NW_NE.png",
+      "2x": "2x/road_gold_corner_NW_NE.png"
+    },
+    "road_gold_T_noNW": {
+      "category": "road_gold",
+      "1x": "1x/road_gold_T_noNW.png",
+      "2x": "2x/road_gold_T_noNW.png"
+    },
+    "road_gold_T_noNE": {
+      "category": "road_gold",
+      "1x": "1x/road_gold_T_noNE.png",
+      "2x": "2x/road_gold_T_noNE.png"
+    },
+    "road_gold_T_noSE": {
+      "category": "road_gold",
+      "1x": "1x/road_gold_T_noSE.png",
+      "2x": "2x/road_gold_T_noSE.png"
+    },
+    "road_gold_T_noSW": {
+      "category": "road_gold",
+      "1x": "1x/road_gold_T_noSW.png",
+      "2x": "2x/road_gold_T_noSW.png"
+    },
+    "road_gold_cross": {
+      "category": "road_gold",
+      "1x": "1x/road_gold_cross.png",
+      "2x": "2x/road_gold_cross.png"
+    },
+    "overlay_start": {
+      "category": "overlay",
+      "1x": "1x/overlay_start.png",
+      "2x": "2x/overlay_start.png"
+    },
+    "overlay_fork_sign": {
+      "category": "overlay",
+      "1x": "1x/overlay_fork_sign.png",
+      "2x": "2x/overlay_fork_sign.png"
+    },
+    "overlay_goal": {
+      "category": "overlay",
+      "1x": "1x/overlay_goal.png",
+      "2x": "2x/overlay_goal.png"
+    },
+    "cursor_hover": {
+      "category": "overlay",
+      "1x": "1x/cursor_hover.png",
+      "2x": "2x/cursor_hover.png"
+    }
+  },
+  "props": {
+    "prop_pine_0": {
+      "category": "tree",
+      "1x": "1x/prop_pine_0.png",
+      "2x": "2x/prop_pine_0.png"
+    },
+    "prop_pine_1": {
+      "category": "tree",
+      "1x": "1x/prop_pine_1.png",
+      "2x": "2x/prop_pine_1.png"
+    },
+    "prop_oak_0": {
+      "category": "tree",
+      "1x": "1x/prop_oak_0.png",
+      "2x": "2x/prop_oak_0.png"
+    },
+    "prop_bush": {
+      "category": "foliage",
+      "1x": "1x/prop_bush.png",
+      "2x": "2x/prop_bush.png"
+    },
+    "prop_tall_grass": {
+      "category": "foliage",
+      "1x": "1x/prop_tall_grass.png",
+      "2x": "2x/prop_tall_grass.png"
+    },
+    "prop_rocks": {
+      "category": "nature",
+      "1x": "1x/prop_rocks.png",
+      "2x": "2x/prop_rocks.png"
+    },
+    "prop_lamp": {
+      "category": "urban",
+      "1x": "1x/prop_lamp.png",
+      "2x": "2x/prop_lamp.png"
+    },
+    "prop_chalet": {
+      "category": "building",
+      "1x": "1x/prop_chalet.png",
+      "2x": "2x/prop_chalet.png"
+    },
+    "prop_house_blue": {
+      "category": "building",
+      "1x": "1x/prop_house_blue.png",
+      "2x": "2x/prop_house_blue.png"
+    },
+    "prop_university": {
+      "category": "landmark",
+      "1x": "1x/prop_university.png",
+      "2x": "2x/prop_university.png"
+    },
+    "prop_office": {
+      "category": "landmark",
+      "1x": "1x/prop_office.png",
+      "2x": "2x/prop_office.png"
+    },
+    "prop_travel": {
+      "category": "landmark",
+      "1x": "1x/prop_travel.png",
+      "2x": "2x/prop_travel.png"
+    },
+    "prop_bank": {
+      "category": "landmark",
+      "1x": "1x/prop_bank.png",
+      "2x": "2x/prop_bank.png"
+    }
+  },
+  "sprites": {
+    "alexia_SE_0": {
+      "size_1x": [
+        24,
+        32
+      ],
+      "size_2x": [
+        48,
+        64
+      ],
+      "1x": "1x/alexia_SE_0.png",
+      "2x": "2x/alexia_SE_0.png"
+    },
+    "alexia_SE_1": {
+      "size_1x": [
+        24,
+        32
+      ],
+      "size_2x": [
+        48,
+        64
+      ],
+      "1x": "1x/alexia_SE_1.png",
+      "2x": "2x/alexia_SE_1.png"
+    },
+    "alexia_SW_0": {
+      "size_1x": [
+        24,
+        32
+      ],
+      "size_2x": [
+        48,
+        64
+      ],
+      "1x": "1x/alexia_SW_0.png",
+      "2x": "2x/alexia_SW_0.png"
+    },
+    "alexia_SW_1": {
+      "size_1x": [
+        24,
+        32
+      ],
+      "size_2x": [
+        48,
+        64
+      ],
+      "1x": "1x/alexia_SW_1.png",
+      "2x": "2x/alexia_SW_1.png"
+    },
+    "alexia_NE_0": {
+      "size_1x": [
+        24,
+        32
+      ],
+      "size_2x": [
+        48,
+        64
+      ],
+      "1x": "1x/alexia_NE_0.png",
+      "2x": "2x/alexia_NE_0.png"
+    },
+    "alexia_NE_1": {
+      "size_1x": [
+        24,
+        32
+      ],
+      "size_2x": [
+        48,
+        64
+      ],
+      "1x": "1x/alexia_NE_1.png",
+      "2x": "2x/alexia_NE_1.png"
+    },
+    "alexia_NW_0": {
+      "size_1x": [
+        24,
+        32
+      ],
+      "size_2x": [
+        48,
+        64
+      ],
+      "1x": "1x/alexia_NW_0.png",
+      "2x": "2x/alexia_NW_0.png"
+    },
+    "alexia_NW_1": {
+      "size_1x": [
+        24,
+        32
+      ],
+      "size_2x": [
+        48,
+        64
+      ],
+      "1x": "1x/alexia_NW_1.png",
+      "2x": "2x/alexia_NW_1.png"
+    }
+  }
+}

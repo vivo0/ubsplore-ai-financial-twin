@@ -1,0 +1,69 @@
+key,value,min,max,unit,source_type,source,note
+inflation_annual,0.01,-0.01,0.06,annuo,team_assumption,Centro dell'obiettivo BNS (0-2%),Ancoraggio del generatore economico
+wage_growth_real_macro,0.005,0.0,0.01,annuo,team_assumption,,Crescita reale generale dei salari oltre l'inflazione
+short_rate_annual,0.005,-0.0075,0.02,annuo,team_assumption,,Mondo centrale; il generatore economico ha un proprio ancoraggio
+equity_return_annual,0.053,0.02,0.08,annuo,team_assumption,Premio 4% + dividendi 1.3%,Rendimento nominale degli investimenti nel mondo centrale
+pension_return_annual,0.0125,0.0,0.02,annuo,official,"UFAS/BSV, tasso minimo LPP 2026: 1,25% (bsv.admin.ch, letto il 2026-12-03)",Interesse sull'avere di previdenza
+social_contribution_rate,0.064,0.06,0.07,quota del lordo,public_data,"AVS/AI/IPG 5,3% + AD 1,1% a carico del dipendente (aliquote note; conferma solo da fonte secondaria)",Trattenute sociali
+pension_start_age,25,25,25,anni,official,LPP: accrediti di vecchiaia dai 25 anni,
+tax_rate_scale,1.0,0.8,1.2,fattore,team_assumption,,Moltiplica la tabella indicativa delle imposte
+loan_spread_annual,0.07,0.04,0.095,annuo,team_assumption,"Ipotesi, non e un'offerta reale. Il tasso applicato non supera mai il massimo legale",Tasso del credito = max(tasso a breve; 0) + questo margine
+credit_cap_chf,40000,20000,80000,CHF,team_assumption,,Oltre questo debito flessibile il piano e non sostenibile
+cash_buffer_months,1,0,6,mesi di spese,team_assumption,,Liquidita trattenuta prima di rimborsare il credito
+stress_discretionary_cut,0.0,0.0,0.5,quota,team_assumption,,Taglio delle spese non essenziali mentre c'e credito aperto. Zero di base: nei dati Alexia non ha tagliato in 16 mesi di rosso
+include_expected_unexpected,1,0,1,si/no,team_assumption,,Nel mondo centrale gli imprevisti entrano come accantonamento medio mensile
+salary_entry_growth_real,0.03,0.015,0.05,annuo,team_assumption,Stesso valore del master: nessuna fonte giustifica una differenza per chi entra senza master,Crescita reale di carriera senza master
+salary_master_gross,80900,65000,92000,CHF/anno,official,"UST/BFS, indagine sui diplomati (EHA): mediana lorda a tempo pieno un anno dopo il master universitario, coorte 2022, rilevata nel 2023 = 80.900 CHF (comunicato BFS)",Primo impiego dopo il master
+salary_master_growth_real,0.03,0.015,0.05,annuo,team_assumption,"Ordine di grandezza BFS: master 74.000 -> 94.000 in 4 anni (coorte 2006), 80.900 a 1 anno e circa 95.000 a 5 anni; la crescita rallenta dopo i primi anni",Crescita reale di carriera; uguale nei due piani salvo master_growth_bonus
+tuition_semester,580,580,780,CHF/semestre,official,unil.ch (UNIL 580) ed epfl.ch (EPFL 780); lette il 2026-12-03,Tasse semestrali del master a Losanna
+study_material_semester,300,100,600,CHF/semestre,team_assumption,,Libri e materiale
+master_duration_months,24,18,36,mesi,team_assumption,scenario-assumptions.csv: 2 anni,
+work_extra_costs_monthly,150,0,400,CHF/mese,team_assumption,,Pasti e trasporti in piu lavorando a tempo pieno
+abroad_salary_gross_eur,42000,34000,52000,EUR/anno,team_assumption,Segnaposto (Berlino),
+abroad_growth_real,0.02,0.01,0.03,annuo,team_assumption,Segnaposto,
+abroad_rent_eur,1000,750,1400,EUR/mese,team_assumption,Segnaposto (Berlino),
+abroad_health_eur,0,0,0,EUR/mese,team_assumption,Semplificazione: la cassa malati e nelle trattenute estere,
+abroad_cost_factor,0.65,0.5,0.8,fattore,team_assumption,Segnaposto,Livello dei prezzi rispetto alla Svizzera per le altre spese
+abroad_deduction_rate,0.36,0.30,0.42,quota del lordo,team_assumption,Segnaposto: imposte e contributi tedeschi insieme,
+relocation_cost,5000,2500,9000,CHF,team_assumption,Segnaposto,Trasloco e cauzione
+fx_eur_chf,0.93,0.85,1.05,CHF per EUR,team_assumption,"Illustrative reference assumption as of 2026-12-03 (1 EUR = X CHF)",Exchange rate CHF per 1 EUR
+fx_usd_chf,0.88,0.75,1.05,CHF per USD,team_assumption,"Illustrative reference assumption as of 2026-12-03 (1 USD = X CHF)",Exchange rate CHF per 1 USD
+fx_gbp_chf,1.12,0.95,1.30,CHF per GBP,team_assumption,"Illustrative reference assumption as of 2026-12-03 (1 GBP = X CHF)",Exchange rate CHF per 1 GBP
+existing_debt_term_months,60,12,180,months,team_assumption,"Illustrative amortization term for opening liabilities with monthly_payment_chf=0 in synthetic-liabilities.csv",Default amortization horizon for unamortized opening debts
+max_dsr,0.35,0.20,0.50,ratio,team_assumption,"Illustrative model constraint parameter (not a bank lending policy)",Maximum scheduled debt-service-to-net-income ratio threshold
+legal_max_credit_rate,0.1,0.1,0.12,annuo,official,"DFGP, tasso massimo per i crediti al consumo dal 1.1.2026: 10% crediti in contanti, 12% scoperti (admin.ch)",Il tasso del credito e limitato a questo valore
+bvg_coordination_deduction,26460,26460,26460,CHF/anno,official,"UFAS/BSV, importi limite LPP 2026 (bsv.admin.ch)",Salario coordinato = lordo - questa deduzione
+bvg_entry_threshold,22680,22680,22680,CHF/anno,public_data,Soglia d'entrata LPP: da verificare su bsv.admin.ch,
+bvg_min_coordinated,3780,3780,3780,CHF/anno,official,"UFAS/BSV, importi limite LPP 2026",Salario coordinato minimo
+bvg_max_salary,90720,90720,90720,CHF/anno,public_data,Limite superiore LPP: da verificare,Solo parte obbligatoria
+bvg_credit_25_34,0.07,0.07,0.07,quota del salario coordinato,official,"LPP art. 16: accrediti di vecchiaia (meta dipendente, meta datore di lavoro)",
+bvg_credit_35_44,0.1,0.1,0.1,quota del salario coordinato,official,"LPP art. 16: accrediti di vecchiaia (meta dipendente, meta datore di lavoro)",
+bvg_credit_45_54,0.15,0.15,0.15,quota del salario coordinato,official,"LPP art. 16: accrediti di vecchiaia (meta dipendente, meta datore di lavoro)",
+bvg_credit_55_65,0.18,0.18,0.18,quota del salario coordinato,official,"LPP art. 16: accrediti di vecchiaia (meta dipendente, meta datore di lavoro)",
+salary_sigma,0.15,0.0,0.30,dev. standard del log,team_assumption,Ordine di grandezza dai quartili UST (master: 57.000 / 80.000 / 88.000),Dispersione dello stipendio d'ingresso intorno alla mediana; una sola estrazione per mondo uguale per tutti i piani
+job_find_monthly,0.30,0.10,0.60,probabilita al mese,team_assumption,Ipotesi: circa 2-3 mesi di ricerca in media,Probabilita di trovare lavoro in un mese; scende se la disoccupazione del mondo sale
+job_loss_monthly,0.004,0.001,0.010,probabilita al mese,team_assumption,Ipotesi: circa 5% l'anno,Probabilita di perdere il lavoro; sale con la disoccupazione del mondo
+unemployment_ref,0.0294,0.02,0.04,tasso,public_data,Livello di lungo periodo usato dal generatore economico (var-lab),Riferimento per scalare le probabilita
+ui_replacement,0.70,0.70,0.80,quota del lordo,public_data,LADI: 70% del guadagno assicurato (80% in alcuni casi); da verificare su fonte ufficiale,Indennita di disoccupazione
+ui_max_months,12,9,18,mesi,team_assumption,Semplificazione: la durata reale dipende da eta e periodo di contribuzione,Durata massima dell'indennita
+master_premium,0.12,0.0,0.25,quota,team_assumption,IPOTESI CHIAVE. Non abbiamo un dato ufficiale per chi entra con il solo bachelor universitario. Limite basso 0%: il bachelor SUP guadagna 80.300 contro 80.900 del master (BFS 2023),Di quanto lo stipendio d'ingresso senza master e piu basso di quello con il master. Senza master = master x (1 - questo valore)
+master_premium_sd,0.07,0.0,0.12,quota,team_assumption,Ipotesi: copre circa da 0% a 25%,"Incertezza sul vantaggio del master: estratta in ogni futuro, indipendente dalla fortuna personale"
+master_parttime_months,36,30,48,mesi,team_assumption,Ipotesi: un master part-time dura circa il 50% in piu,
+parttime_share,0.5,0.4,0.6,quota,team_assumption,,Percentuale di impiego durante il master part-time
+frugal_factor,0.8,0.5,1.0,fattore,team_assumption,,Le spese non essenziali vengono moltiplicate per questo valore
+invest_monthly,300,50,1500,CHF/mese,team_assumption,,Versamento mensile agli investimenti
+rent_inflation_passthrough,0.4,0,1,quota,official,"Swiss tenancy ordinance VMWG art. 16: at most 40% of consumer-price inflation may be passed on to rent","Rent is a contract amount: it stays fixed during the year and steps once a year by this share of inflation (0 = fixed forever, 1 = full inflation)"
+retirement_age,65,58,70,anni,official,"Eta di riferimento AVS: 65 anni (AVS 21)","Eta di pensionamento di riferimento. Se la persona dice a che eta va in pensione (""vado in pensione a 62 anni""), cambia questa ipotesi"
+retirement_age_spread,2,0,5,anni,team_assumption,"Ipotesi: il pensionamento flessibile AVS va da 63 a 70 anni","Non tutti smettono alla stessa eta: ogni persona ha una sua eta indicativa entro +/- questi anni dal riferimento, fissa per profilo. Non vale se l'eta e indicata esplicitamente"
+retirement_income_rate,0.6,0.3,0.9,quota,team_assumption,"Obiettivo indicativo di 1o e 2o pilastro insieme: circa 60% dell'ultimo reddito","Dal pensionamento il reddito da lavoro e sostituito da una rendita pari a questa quota del reddito netto medio degli ultimi 12 mesi, indicizzata ai prezzi"
+pension_withdrawal_tax_rate,0.06,0.03,0.12,share of capital,team_assumption,"Swiss tax on pension capital paid out: separate reduced rate, by canton and amount, roughly 4-10%",One-off tax when pension savings are paid out early (e.g. for a home)
+mortgage_spread_saron,0.009,0.006,0.015,annual,team_assumption,"SARON mortgage margin order of magnitude",Margin of a floating-rate mortgage above the short rate
+mortgage_min_equity_share,0.20,0.20,0.20,share of price,public_data,"SBA/ASB minimum requirements (FINMA-recognised): at least 20% own funds",Minimum own funds for a Swiss home purchase
+mortgage_max_pillar2_share,0.10,0.10,0.10,share of price,public_data,"SBA/ASB minimum requirements: at least 10% own funds from outside the pension fund",Largest part of the price that may come from pension savings
+mortgage_first_rank_share,0.6667,0.6667,0.6667,share of price,public_data,"SBA/ASB: the mortgage must be brought down to 2/3 of the value within 15 years",Part of the price a first mortgage can cover without repayment
+mortgage_amortization_months,180,180,180,months,public_data,"SBA/ASB: 15 years",Time to repay the second mortgage
+home_maintenance_rate,0.01,0.007,0.015,share of value per year,team_assumption,"Standard Swiss rule of thumb (1% of value a year)",Yearly upkeep of an owned home
+home_value_growth,0.02,-0.02,0.05,annual,team_assumption,"Long-run nominal growth of owner-occupied property (BFS IMPI / SNB)",Yearly change in the value of a home
+home_purchase_cost_rate,0.03,0.01,0.05,share of price,team_assumption,"Cantonal transfer tax, notary and land registry (VD about 2.2%)",One-off costs of buying a home
+mortgage_imputed_rate,0.05,0.045,0.05,annual,team_assumption,"Notional rate Swiss banks use to test whether a mortgage is bearable (practice, not law)",Notional mortgage rate for the bank's test
+mortgage_affordability_max,0.3333,0.33,0.35,share of gross income,team_assumption,"Swiss bank practice: notional interest + upkeep + repayment at most a third of gross income",Largest yearly housing cost a bank accepts
